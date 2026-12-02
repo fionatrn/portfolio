@@ -103,9 +103,9 @@ main { max-width: 1160px; margin: -64px auto 0; padding: 0 24px; display: flex; 
 .wordmark span { display: block; height: 96px; aspect-ratio: 336 / 177; background: var(--wine); -webkit-mask: url(/icons/logo-script.svg) center / contain no-repeat; mask: url(/icons/logo-script.svg) center / contain no-repeat; }
 .mini { position: relative; overflow: hidden; width: 96px; aspect-ratio: 1; border-radius: 22.46%; }
 .mini::after { content: ""; position: absolute; inset: 0; background: var(--mk); -webkit-mask: url(/icons/logo-mini-mark.svg) center / 100% 100% no-repeat; mask: url(/icons/logo-mini-mark.svg) center / 100% 100% no-repeat; }
-.m-pink { background: var(--pink); --mk: var(--wine); }
-.m-olive { background: var(--olive); --mk: var(--paper); }
-.m-lime { background: var(--lime); --mk: var(--olive-ink); }
+.m-pink { background: radial-gradient(closest-side, #FB9836, #FB983600), var(--pink); --mk: var(--paper); }
+.m-olive { background: radial-gradient(closest-side, #4C6D35, #4C6D3500), var(--lime); --mk: var(--paper); }
+.m-mist { background: radial-gradient(closest-side, #BFD485, #BFD48500), var(--mist); --mk: var(--berry); }
 .m-sand { background: var(--sand); --mk: var(--wine); }
 
 /* Bausteine */
@@ -252,9 +252,9 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; text-dec
       <h2 id="logo">Logo</h2>
     </div>
     <div class="minis">
-      <div class="mini m-pink" role="img" aria-label="Mini icon, wine on pink" data-de-label="Mini-Icon, Weinrot auf Rosa"></div>
-      <div class="mini m-olive" role="img" aria-label="Mini icon, paper on olive" data-de-label="Mini-Icon, Papier auf Oliv"></div>
-      <div class="mini m-lime" role="img" aria-label="Mini icon, olive on lime" data-de-label="Mini-Icon, Oliv auf Lime"></div>
+      <div class="mini m-pink" role="img" aria-label="Mini icon, paper on orange and pink" data-de-label="Mini-Icon, Papier auf Orange und Rosa"></div>
+      <div class="mini m-olive" role="img" aria-label="Mini icon, paper on olive and lime" data-de-label="Mini-Icon, Papier auf Oliv und Lime"></div>
+      <div class="mini m-mist" role="img" aria-label="Mini icon, berry on lime and mist" data-de-label="Mini-Icon, Beerenrot auf Lime und Nebelblau"></div>
       <div class="mini m-sand" role="img" aria-label="Mini icon, wine on sand" data-de-label="Mini-Icon, Weinrot auf Sand"></div>
     </div>
     <div class="wordmark"><span role="img" aria-label="fiona"></span></div>
