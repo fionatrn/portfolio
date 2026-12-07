@@ -72,7 +72,7 @@
 
   "skills": [
     { "id": "dev", "title": { "en": "Development", "de": "Entwicklung" }, "items": ["Java", "Kotlin", "TypeScript", "Angular"] },
-    { "id": "cloud", "title": { "en": "Backend & cloud", "de": "Backend & Cloud" }, "items": ["AWS", "DynamoDB", "Supabase", "Docker"] },
+    { "id": "cloud", "title": { "en": "Backend & cloud", "de": "Backend & Cloud" }, "items": ["AWS", "DynamoDB", "Supabase", "SQL", "Docker"] },
     { "id": "test", "title": "Testing", "items": ["Jest", "Playwright"] },
     { "id": "design", "title": "Design", "items": ["Figma", "Canva", "GIMP", "Clip Studio Paint"] }
   ]
