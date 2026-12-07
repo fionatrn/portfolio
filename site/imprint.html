@@ -45,15 +45,24 @@ a{color:inherit;text-decoration:none}
 <div style="{{cols}}">
 <section aria-labelledby="imp" style="{{col}}">
 <h1 id="imp" style="{{h1}}">{{w.imprint}}</h1>
-<div lang="de" style="display: flex; flex-direction: column; gap: 22px">
+<sc-if value="{{de}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="{{label}}; margin: 0">Angaben gemäß § 5 DDG und § 18 Abs. 1 MStV</h3><p style="{{body}}">Fiona Tran<br>Langedammstraße 13<br>38100 Braunschweig<br>Deutschland</p></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="{{label}}; margin: 0">Kontakt</h3><p style="{{body}}">E-Mail: <a href="mailto:hello@fiona-tran.com" style="{{linkInline}}">hello@fiona-tran.com</a></p></div>
 </div>
+</sc-if>
+<sc-if value="{{en}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="{{label}}; margin: 0">Information pursuant to § 5 DDG and § 18 (1) MStV</h3><p style="{{body}}">Fiona Tran<br>Langedammstraße 13<br>38100 Braunschweig<br>Germany</p></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="{{label}}; margin: 0">Contact</h3><p style="{{body}}">Email: <a href="mailto:hello@fiona-tran.com" style="{{linkInline}}">hello@fiona-tran.com</a></p></div>
+</div>
+</sc-if>
 </section>
 <div aria-hidden="true" style="{{divider}}"></div>
 <section aria-labelledby="priv" style="{{col}}">
 <h2 id="priv" style="{{h1}}">{{w.privacy}}</h2>
-<div lang="de" style="display: flex; flex-direction: column; gap: 22px">
+<sc-if value="{{de}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="{{label}}; margin: 0">Verantwortliche</h3><p style="{{body}}">Fiona Tran – Anschrift und Kontakt siehe Impressum.</p></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="{{label}}; margin: 0">Hosting und Server-Logfiles</h3><p style="{{body}}">Diese Website wird von Ende Solutions (Linus Ende), Kattowitzer Straße 9, 38440 Wolfsburg, gehostet. Mit dem Hoster besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. Der eingehende Datenverkehr wird über einen Server der Hetzner Online GmbH, Industriestraße 25, 91710 Gunzenhausen, weitergeleitet. Beim Aufruf der Seite werden automatisch Ihre IP-Adresse sowie Datum und Uhrzeit des Zugriffs verarbeitet, um die Seite auszuliefern und den sicheren Betrieb zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Die Logfiles werden nach 6 Monaten automatisch gelöscht.</p></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="{{label}}; margin: 0">Cloudflare</h3><p style="{{body}}">Zur Auslieferung der Seite und zum Schutz vor Angriffen wird Cloudflare (Cloudflare, Inc., USA) eingesetzt. Dabei werden Verbindungsdaten wie Ihre IP-Adresse verarbeitet, auch in den USA. Cloudflare ist unter dem EU-US Data Privacy Framework zertifiziert (Angemessenheitsbeschluss der EU-Kommission vom 10. Juli 2023). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.</p></div>
@@ -65,6 +74,21 @@ a{color:inherit;text-decoration:none}
 <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="{{label}}; margin: 0">Ihre Rechte</h3><p style="{{body}}">Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit sowie das Recht, Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO zu widersprechen. Wenden Sie sich dazu an hello@fiona-tran.com. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Landesbeauftragten für den Datenschutz Niedersachsen.</p></div>
 <p style="{{small}}">Stand: November 2026</p>
 </div>
+</sc-if>
+<sc-if value="{{en}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="{{label}}; margin: 0">Controller</h3><p style="{{body}}">Fiona Tran – see the imprint for address and contact details.</p></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="{{label}}; margin: 0">Hosting and server log files</h3><p style="{{body}}">This website is hosted by Ende Solutions (Linus Ende), Kattowitzer Straße 9, 38440 Wolfsburg, Germany. A data processing agreement under Art. 28 GDPR is in place with the host. Incoming traffic is forwarded through a server of Hetzner Online GmbH, Industriestraße 25, 91710 Gunzenhausen, Germany. When you open the site, your IP address and the date and time of access are processed automatically in order to deliver the site and keep it running securely. The legal basis is Art. 6(1)(f) GDPR. The log files are deleted automatically after 6 months.</p></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="{{label}}; margin: 0">Cloudflare</h3><p style="{{body}}">Cloudflare (Cloudflare, Inc., USA) is used to deliver the site and to protect it against attacks. This involves processing connection data such as your IP address, including in the USA. Cloudflare is certified under the EU-US Data Privacy Framework (adequacy decision of the European Commission of 10 July 2023). The legal basis is Art. 6(1)(f) GDPR.</p></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="{{label}}; margin: 0">Fonts (Google Fonts)</h3><p style="{{body}}">This website loads fonts from Google Fonts, a service of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. In the process, your IP address is transmitted to Google; a transfer to the USA is possible. Google is certified under the EU-US Data Privacy Framework. The legal basis is Art. 6(1)(f) GDPR (consistent presentation of the website). More information: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="{{linkInline}}">policies.google.com/privacy</a></p></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="{{label}}; margin: 0">Storage in your browser</h3><p style="{{body}}">If you switch the language of the site (English or German), your choice is stored only locally in your browser (local storage), so that the site appears in that language on your next visit. It is not sent to me. This is strictly necessary for this feature (§ 25(2) no. 2 TDDDG). You can delete the entry at any time in your browser settings.</p></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="{{label}}; margin: 0">Contact by email</h3><p style="{{body}}">If you email me, I process your details only to answer your enquiry (Art. 6(1)(b) or (f) GDPR) and delete them as soon as they are no longer needed for that purpose.</p></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="{{label}}; margin: 0">Links to other platforms</h3><p style="{{body}}">The links to GitHub, LinkedIn, Pinterest and Instagram are plain links. No data is transferred until you click one; from then on, the privacy policy of that platform applies.</p></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="{{label}}; margin: 0">No cookies, no tracking</h3><p style="{{body}}">This website sets no cookies and uses no analytics or tracking services.</p></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="{{label}}; margin: 0">Your rights</h3><p style="{{body}}">You have the right of access, rectification, erasure, restriction of processing and data portability, as well as the right to object to processing based on Art. 6(1)(f) GDPR. To exercise these rights, contact hello@fiona-tran.com. You can also lodge a complaint with a data protection supervisory authority, for example the State Commissioner for Data Protection of Lower Saxony (Die Landesbeauftragte für den Datenschutz Niedersachsen).</p></div>
+<p style="{{small}}">Last updated: November 2026. This is a translation; in case of doubt, the German version applies.</p>
+</div>
+</sc-if>
 </section>
 </div>
 </div>
@@ -96,15 +120,16 @@ const side = mob ? 20 : cmp ? 24 : 48;
 const t = PAPER.t, C = PAPER.c, F = PAPER.f;
 // Filigrane Navigation, hier auf hellem Grund in Walnuss
 const O = PAPER.ui('walnut');
-// Sprache: Navigation, Überschriften und Footer; die Rechtstexte selbst stehen immer auf Deutsch
-const w = PAPER.words(PAPER.useLang(this) === 'de');
+// Sprache: Navigation, Überschriften, Footer und die Rechtstexte (je ein deutscher und ein englischer Block im Template)
+const de = PAPER.useLang(this) === 'de';
+const w = PAPER.words(de);
 try { document.title = 'Fiona Tran — ' + w.imprint; } catch (e) {}
 // Impressum und Datenschutz schlicht wie ein Rechtstext: helles Papier ohne Körnung, keine Karte, keine Büroklammer,
 // ruhige Überschriften in Inter. Eine feine Linie über beiden Spalten trennt sie vom Kopf.
 const V = {
 t, desktop: !mob, mobile: mob, scriptLogoH: mob ? 50 : 80,
 ...PAPER.langUi(this, O, mob),
-w,
+w, de, en: !de,
 rootStyle: 'position: relative; box-sizing: border-box; min-height: 100vh; min-height: 100lvh; padding-bottom: calc(100lvh - 100dvh); overflow: hidden; overflow: clip; background: ' + C.paper + '; color: ' + t.ink + '; font-family: Inter, sans-serif; display: flex; flex-direction: column',
 headerStyle: 'position: relative; z-index: 20; display: grid; grid-template-columns: ' + (mob ? 'minmax(0, 1fr) auto' : 'minmax(0, 1fr) auto minmax(0, 1fr)') + '; align-items: center; gap: 16px; padding: ' + (mob ? 'calc(env(safe-area-inset-top, 0px) + 20px) 20px 8px' : (vh < 860 ? 16 : 28) + 'px ' + side + 'px ' + (vh < 860 ? 16 : 28) + 'px ' + (cmp ? 24 : 28) + 'px'), // Logo links so weit vom Rand wie oben; in niedrigen Fenstern (Laptop) auf allen Seiten gleich flacher
 navStyle: O.nav,
