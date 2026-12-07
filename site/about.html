@@ -64,7 +64,7 @@ a{color:inherit;text-decoration:none}
 [data-panel="cv"]>.reveal:nth-last-child(2){border-bottom:0!important}
 .js-anim [data-panel="cv"]>.reveal{transition:opacity 0.45s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1)}
 .js-anim [data-panel="cv"]>.reveal:not(.in){opacity:0;transform:translateY(14px)}
-.js-anim [data-panel="cv"]>.reveal:nth-child(3){transition-delay:0ms}.js-anim [data-panel="cv"]>.reveal:nth-child(4){transition-delay:60ms}.js-anim [data-panel="cv"]>.reveal:nth-child(6){transition-delay:120ms}.js-anim [data-panel="cv"]>.reveal:nth-child(8){transition-delay:180ms}.js-anim [data-panel="cv"]>.reveal:nth-child(9){transition-delay:240ms}.js-anim [data-panel="cv"]>.reveal:nth-child(11){transition-delay:300ms}.js-anim [data-panel="cv"]>.reveal:nth-child(12){transition-delay:360ms}
+/* Die Verzögerung von oben nach unten steht je Zeile inline (it.style), weil die Zeilen aus cv.json kommen */
 @media (min-width: 701px){.js-anim .reveal.tiltL:not(.in){transform:translateX(-32px) rotate(-5deg) scale(0.96)}.js-anim .reveal.tiltR:not(.in){transform:translateX(32px) rotate(5deg) scale(0.96)}}
 </style>
 </helmet>
@@ -174,13 +174,13 @@ a{color:inherit;text-decoration:none}
 <h2 style="{{h2}}">{{tx.tools}}</h2>
 <div style="{{toolsGrid}}">
 <div class="reveal tiltL" style="{{wDev}}"><svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.45; mix-blend-mode: overlay; pointer-events: none"><rect width="100%" height="100%" filter="url(#grainO)"></rect></svg>
-<span style="{{wLabelW}}">{{tx.dev}}</span><div style="{{chips}}"><span style="{{chipW}}">Java</span><span style="{{chipW}}">Kotlin</span><span style="{{chipW}}">TypeScript</span><span style="{{chipW}}">Angular</span></div></div>
+<span style="{{wLabelW}}">{{skills.dev.title}}</span><div style="{{chips}}"><sc-for list="{{skills.dev.items}}" as="c" hint-placeholder-count="4"><span style="{{chipW}}">{{c}}</span></sc-for></div></div>
 <div class="reveal tiltR" style="{{wCloud}}"><svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.45; mix-blend-mode: overlay; pointer-events: none"><rect width="100%" height="100%" filter="url(#grainO)"></rect></svg>
-<span style="{{wLabelW}}">{{tx.cloud}}</span><div style="{{chips}}"><span style="{{chipW}}">AWS</span><span style="{{chipW}}">DynamoDB</span><span style="{{chipW}}">Supabase</span><span style="{{chipW}}">Docker</span></div></div>
+<span style="{{wLabelW}}">{{skills.cloud.title}}</span><div style="{{chips}}"><sc-for list="{{skills.cloud.items}}" as="c" hint-placeholder-count="4"><span style="{{chipW}}">{{c}}</span></sc-for></div></div>
 <div class="reveal tiltL" style="{{wTest}}"><svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.45; mix-blend-mode: overlay; pointer-events: none"><rect width="100%" height="100%" filter="url(#grainO)"></rect></svg>
-<span style="{{wLabelW}}">Testing</span><div style="{{chips}}"><span style="{{chipW}}">Jest</span><span style="{{chipW}}">Playwright</span></div></div>
+<span style="{{wLabelW}}">{{skills.test.title}}</span><div style="{{chips}}"><sc-for list="{{skills.test.items}}" as="c" hint-placeholder-count="4"><span style="{{chipW}}">{{c}}</span></sc-for></div></div>
 <div class="reveal tiltR" style="{{wDesign}}"><svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.45; mix-blend-mode: overlay; pointer-events: none"><rect width="100%" height="100%" filter="url(#grainO)"></rect></svg>
-<span style="{{wLabelW}}">Design</span><div style="{{chips}}"><span style="{{chipW}}">Figma</span><span style="{{chipW}}">Canva</span><span style="{{chipW}}">GIMP</span><span style="{{chipW}}">Clip Studio Paint</span></div></div>
+<span style="{{wLabelW}}">{{skills.design.title}}</span><div style="{{chips}}"><sc-for list="{{skills.design.items}}" as="c" hint-placeholder-count="4"><span style="{{chipW}}">{{c}}</span></sc-for></div></div>
 </div>
 </div>
 </sc-if>
@@ -188,18 +188,13 @@ a{color:inherit;text-decoration:none}
 <sc-if value="{{showCv}}" hint-placeholder-val="{{ false }}">
 <div data-panel="cv" style="{{secCv}}">
 <h2 style="{{h2}}">{{tx.cv}}</h2>
-<span style="{{wLabel}}">{{tx.exp}}</span>
-<div class="reveal" style="{{cvRow}}"><span style="{{cvYear}}">{{tx.e1y}}</span><span style="{{cvWhat}}">{{tx.e1}}</span></div>
-<div class="reveal" style="{{cvRow}}"><span style="{{cvYear}}">{{tx.e2y}}</span><span style="{{cvWhat}}">{{tx.e2}}</span></div>
-<span style="{{wLabel}}; margin-top: {{cvGap}}px">Engagement</span>
-<div class="reveal" style="{{cvRow}}"><span style="{{cvYear}}">{{tx.g1y}}</span><span style="{{cvWhat}}">{{tx.g1}}</span></div>
-<span style="{{wLabel}}; margin-top: {{cvGap}}px">{{tx.edu}}</span>
-<div class="reveal" style="{{cvRow}}"><span style="{{cvYear}}">{{tx.d1y}}</span><span style="{{cvWhat}}">{{tx.d1}}</span></div>
-<div class="reveal" style="{{cvRow}}"><span style="{{cvYear}}">2015 – 2024</span><span style="{{cvWhat}}">{{tx.d2}}</span></div>
-<span style="{{wLabel}}; margin-top: {{cvGap}}px">{{tx.langs}}</span>
-<div class="reveal" style="{{cvRow}}"><span style="{{cvYear}}">{{tx.german}}</span><span style="{{cvWhat}}">{{tx.native}}</span></div>
-<div class="reveal" style="{{cvRow}}"><span style="{{cvYear}}">{{tx.english}}</span><span style="{{cvWhat}}">{{tx.fluent}}</span></div>
-<a class="hov" href="#" style="{{ctaStyle}}">{{tx.download}}</a>
+<sc-for list="{{cvSecs}}" as="s" hint-placeholder-count="4">
+<span style="{{s.labelStyle}}">{{s.title}}</span>
+<sc-for list="{{s.items}}" as="it" hint-placeholder-count="2">
+<div class="reveal" style="{{it.style}}"><span style="{{cvYear}}">{{it.when}}</span><span style="{{cvWhat}}">{{it.what}}</span></div>
+</sc-for>
+</sc-for>
+<a class="hov" href="{{cvPdf}}" download="{{cvFile}}" style="{{ctaStyle}}">{{tx.download}}</a>
 </div>
 </sc-if>
 
@@ -235,7 +230,15 @@ class Component extends DCLogic {
 componentDidMount() {
 // Am Handy ist About Teil des Onepagers auf Work: dorthin weiterleiten, direkt zu den Karten
 try { if (!this.props.embedded && !this.props.mobile && (window.innerWidth < 760 || window.innerHeight < 500)) { window.location.replace('/#about'); return; } } catch (e) {}
-this._anim(); this._gems();
+this._anim(); this._gems(); this._loadCv();
+}
+// Lebenslauf und Tech & Tools stehen in /cv.json (dieselben Daten wie das PDF). Einmal pro Seite laden,
+// auch wenn About auf Work eingebettet ist.
+_loadCv() {
+try {
+window.__cvData = window.__cvData || fetch('/cv.json').then((r) => { if (!r.ok) throw new Error('cv ' + r.status); return r.json(); });
+window.__cvData.then((cv) => this.setState({ cv })).catch(() => {});
+} catch (e) {}
 }
 componentDidUpdate() { this._anim(); this._gems(); }
 // „Contact me“ aus Schmucksteinen: Das GIF spielt einmal ab (ohne Schleife), sobald der Schriftzug sichtbar wird –
@@ -331,14 +334,8 @@ li1: L('B.Sc. Computer Science at Ostfalia, 5th semester', 'B.Sc. Informatik an 
 li2: L('Dual student at Volkswagen AG, working as a full-stack developer', 'Duales Studium bei der Volkswagen AG, dort als Full-Stack-Entwicklerin tätig'),
 li3: L('Based in Braunschweig, Germany', 'Standort: Braunschweig'),
 into: L('Currently into', 'Gerade im Fokus'), cc: L('Creative coding', 'Creative Coding'),
-tools: L('Tech & tools', 'Tech & Tools'), dev: L('Development', 'Entwicklung'), cloud: L('Backend & cloud', 'Backend & Cloud'),
-cv: L('CV', 'Lebenslauf'), exp: L('Experience', 'Erfahrung'), edu: L('Education', 'Ausbildung'), langs: L('Languages', 'Sprachen'),
-e1y: L('Aug 2024 – today', 'Aug. 2024 – heute'), e1: L('Dual student – full-stack development, Volkswagen AG, Wolfsburg', 'Duales Studium – Full-Stack-Entwicklung, Volkswagen AG, Wolfsburg'),
-e2y: L('Jul 2024', 'Juli 2024'), e2: L('IT internship, Wiewelhove, Ibbenbüren', 'IT-Praktikum, Wiewelhove, Ibbenbüren'),
-g1y: L('2025 – today', '2025 – heute'), g1: L('BitShift@School, Volkswagen AG – running robotics workshops with a team of dual students, teaching school students to code through hands-on challenges', 'BitShift@School, Volkswagen AG – Robotik-Workshops mit einem Team dualer Studierender, in denen Schülerinnen und Schüler an praktischen Aufgaben programmieren lernen'),
-d1y: L('2024 – today', '2024 – heute'), d1: L('B.Sc. Computer Science (dual), Ostfalia University of Applied Sciences, Wolfenbüttel', 'B.Sc. Informatik (dual), Ostfalia Hochschule für angewandte Wissenschaften, Wolfenbüttel'),
-d2: L('Abitur, Gymnasium Oesede, Georgsmarienhütte · 1.1', 'Abitur, Gymnasium Oesede, Georgsmarienhütte · 1,1'),
-german: L('German', 'Deutsch'), native: L('Native', 'Muttersprache'), english: L('English', 'Englisch'), fluent: L('Fluent', 'Fließend'),
+tools: L('Tech & tools', 'Tech & Tools'),
+cv: L('CV', 'Lebenslauf'),
 download: L('Download CV (PDF)', 'Lebenslauf herunterladen (PDF)'),
 contactAlt: L('Contact me', 'Kontakt'), bio: L('Want to work together or just say hi? I\'d love to hear from you.', 'Ob gemeinsames Projekt oder kurzes Hallo – melde dich gern bei mir.'),
 elsewhere: L('Elsewhere', 'Weitere Profile')
@@ -421,7 +418,7 @@ wBigOn: 'position: relative; font: 400 ' + (mob ? 28 : 42) + 'px/1.05 ' + F.disp
 list: 'margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: ' + (mob ? 6 : 10) + 'px',
 chips: 'display: flex; flex-wrap: wrap; gap: 6px',
 cvRow: mob ? 'display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-bottom: 1px solid ' + C.line : 'display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; padding: 14px 20px; border-radius: 14px; background: #F2EEE8',
-cvYear: (mob ? '' : 'min-width: 140px; ') + 'font: 500 ' + (mob ? 13 : 14) + 'px/1.4 Inter, sans-serif; color: ' + C.muted + '; font-variant-numeric: tabular-nums',
+cvYear: (mob ? '' : 'min-width: 170px; ') + 'font: 500 ' + (mob ? 13 : 14) + 'px/1.4 Inter, sans-serif; color: ' + C.muted + '; font-variant-numeric: tabular-nums',
 cvWhat: (mob ? '' : 'flex: 1 1 320px; min-width: 0; ') + 'font: 500 ' + (mob ? 16 : 17) + 'px/1.4 Inter, sans-serif; color: ' + C.ink, // lange Einträge umbrechen neben dem Datum, nicht darunter
 // Abstand über dem Button größer als zwischen den CV-Abschnitten (Kontakt setzt seinen eigenen margin-top)
 ctaStyle: PAPER.button + '; margin-top: ' + (mob ? 32 : 44) + 'px',
@@ -485,6 +482,13 @@ folderWrap: V.folderWrap + '; padding: 8px',
 sheet: V.sheet + '; padding: 14px 20px'
 });
 }
+// Lebenslauf aus cv.json: Zeilen blenden nacheinander von oben nach unten ein (je 60 ms, höchstens 480 ms)
+const cv = this.state.cv || {}, loc = (v) => v == null ? '' : typeof v === 'string' ? v : (de ? v.de : v.en) ?? v.en;
+let row = 0;
+V.cvSecs = (cv.sections || []).map((sc, i) => ({ title: loc(sc.title), labelStyle: V.wLabel + (i ? '; margin-top: ' + V.cvGap + 'px' : ''),
+items: (sc.items || []).map((it) => ({ when: loc(it.when), what: loc(it.what), style: V.cvRow + '; transition-delay: ' + Math.min(row++ * 60, 480) + 'ms' })) }));
+V.skills = {}; (cv.skills || []).forEach((g) => { V.skills[g.id] = { title: loc(g.title), items: g.items || [] }; });
+V.cvPdf = de ? '/cv-de.pdf' : '/cv.pdf'; V.cvFile = de ? 'Fiona-Tran-Lebenslauf.pdf' : 'Fiona-Tran-CV.pdf';
 PAPER.mark();
 // Eingebettet in den Onepager auf Work (Handy): nur die Karten, ohne eigenen Kopf, Footer, Hintergrund und Körnung
 V.ownPage = !this.props.embedded;

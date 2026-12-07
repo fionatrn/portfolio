@@ -1,4 +1,7 @@
 .DS_Store
 node_modules/
+# Lebenslauf-PDFs baut die Pipeline (npm run cv:pdf)
+site/cv.pdf
+site/cv-de.pdf
 *.log
 .idea/
