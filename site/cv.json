@@ -2,10 +2,9 @@
   "_readme": "The CV of the website: the CV and Tech & tools tabs on /about and the PDF (/cv, /cv.pdf, /cv-de.pdf) read from this file. Texts are either one string for both languages or {\"en\": …, \"de\": …}. Public version only: no address, phone number or date of birth.",
   "name": "Fiona Tran",
   "role": {
-    "en": "Computer science student · Full-stack developer",
-    "de": "Informatikstudentin · Full-Stack-Entwicklerin"
+    "en": ["Computer science student", "Full-stack developer"],
+    "de": ["Informatikstudentin", "Full-Stack-Entwicklerin"]
   },
-  "location": { "en": "Braunschweig, Germany", "de": "Braunschweig" },
   "email": "hello@fiona-tran.com",
   "website": "fiona-tran.com",
   "links": [
@@ -56,7 +55,7 @@
         },
         {
           "when": "2015 – 2024",
-          "what": { "en": "Abitur, Gymnasium Oesede, Georgsmarienhütte · 1.1", "de": "Abitur, Gymnasium Oesede, Georgsmarienhütte · 1,1" }
+          "what": { "en": "Abitur (grade 1.1), Gymnasium Oesede, Georgsmarienhütte", "de": "Abitur (Note 1,1), Gymnasium Oesede, Georgsmarienhütte" }
         }
       ]
     },
