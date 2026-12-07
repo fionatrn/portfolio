@@ -65,7 +65,7 @@
       "items": [
         { "when": { "en": "German", "de": "Deutsch" }, "what": { "en": "Native", "de": "Muttersprache" } },
         { "when": { "en": "English", "de": "Englisch" }, "what": { "en": "Fluent", "de": "Fließend" } },
-        { "when": { "en": "Latin", "de": "Latein" }, "what": "Großes Latinum" }
+        { "when": { "en": "Latin", "de": "Latein" }, "what": { "en": "Advanced certificate (Großes Latinum)", "de": "Großes Latinum" } }
       ]
     }
   ],
