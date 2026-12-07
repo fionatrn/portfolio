@@ -1,0 +1,80 @@
+{
+  "_readme": "The CV of the website: the CV and Tech & tools tabs on /about and the PDF (/cv, /cv.pdf, /cv-de.pdf) read from this file. Texts are either one string for both languages or {\"en\": …, \"de\": …}. Public version only: no address, phone number or date of birth.",
+  "name": "Fiona Tran",
+  "role": {
+    "en": "Computer science student · Full-stack developer",
+    "de": "Informatikstudentin · Full-Stack-Entwicklerin"
+  },
+  "location": { "en": "Braunschweig, Germany", "de": "Braunschweig" },
+  "email": "hello@fiona-tran.com",
+  "website": "fiona-tran.com",
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/fionatrn", "text": "github.com/fionatrn" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/fiona-tran-b79a19436/", "text": "linkedin.com/in/fiona-tran-b79a19436" }
+  ],
+
+  "sections": [
+    {
+      "id": "experience",
+      "title": { "en": "Experience", "de": "Erfahrung" },
+      "items": [
+        {
+          "when": { "en": "Aug 2024 – today", "de": "Aug. 2024 – heute" },
+          "what": { "en": "Dual student – full-stack development, Volkswagen AG, Wolfsburg", "de": "Duales Studium – Full-Stack-Entwicklung, Volkswagen AG, Wolfsburg" }
+        },
+        {
+          "when": { "en": "Jul 2024", "de": "Juli 2024" },
+          "what": { "en": "IT internship, Wiewelhove, Ibbenbüren", "de": "IT-Praktikum, Wiewelhove, Ibbenbüren" }
+        },
+        {
+          "when": { "en": "Mar 2023 – Feb 2024", "de": "März 2023 – Feb. 2024" },
+          "what": { "en": "Maths tutoring for school students", "de": "Nachhilfe in Mathematik für Schülerinnen und Schüler" }
+        },
+        {
+          "when": { "en": "Apr – May 2022", "de": "Apr. – Mai 2022" },
+          "what": { "en": "Internship as a chemical lab technician, Wiewelhove, Ibbenbüren", "de": "Praktikum als Chemielaborantin, Wiewelhove, Ibbenbüren" }
+        }
+      ]
+    },
+    {
+      "id": "engagement",
+      "title": "Engagement",
+      "items": [
+        {
+          "when": { "en": "2025 – today", "de": "2025 – heute" },
+          "what": { "en": "BitShift@School, Volkswagen AG – running robotics workshops with a team of dual students, teaching school students to code through hands-on challenges", "de": "BitShift@School, Volkswagen AG – Robotik-Workshops mit einem Team dualer Studierender, in denen Schülerinnen und Schüler an praktischen Aufgaben programmieren lernen" }
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "title": { "en": "Education", "de": "Ausbildung" },
+      "items": [
+        {
+          "when": { "en": "2024 – today", "de": "2024 – heute" },
+          "what": { "en": "B.Sc. Computer Science (dual), Ostfalia University of Applied Sciences, Wolfenbüttel", "de": "B.Sc. Informatik (dual), Ostfalia Hochschule für angewandte Wissenschaften, Wolfenbüttel" }
+        },
+        {
+          "when": "2015 – 2024",
+          "what": { "en": "Abitur, Gymnasium Oesede, Georgsmarienhütte · 1.1", "de": "Abitur, Gymnasium Oesede, Georgsmarienhütte · 1,1" }
+        }
+      ]
+    },
+    {
+      "id": "languages",
+      "title": { "en": "Languages", "de": "Sprachen" },
+      "items": [
+        { "when": { "en": "German", "de": "Deutsch" }, "what": { "en": "Native", "de": "Muttersprache" } },
+        { "when": { "en": "English", "de": "Englisch" }, "what": { "en": "Fluent", "de": "Fließend" } },
+        { "when": { "en": "Latin", "de": "Latein" }, "what": "Großes Latinum" }
+      ]
+    }
+  ],
+
+  "skills": [
+    { "id": "dev", "title": { "en": "Development", "de": "Entwicklung" }, "items": ["Java", "Kotlin", "TypeScript", "Angular"] },
+    { "id": "cloud", "title": { "en": "Backend & cloud", "de": "Backend & Cloud" }, "items": ["AWS", "DynamoDB", "Supabase", "Docker"] },
+    { "id": "test", "title": "Testing", "items": ["Jest", "Playwright"] },
+    { "id": "design", "title": "Design", "items": ["Figma", "Canva", "GIMP", "Clip Studio Paint"] }
+  ]
+}

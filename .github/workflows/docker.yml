@@ -29,6 +29,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Lebenslauf als PDF aus site/cv.html (Daten: site/cv.json) → site/cv.pdf und site/cv-de.pdf.
+      # Druckt mit dem Google Chrome, das auf dem Runner schon installiert ist (kein Browser-Download).
+      # Die PDFs landen über COPY site/ im Image und werden nie committet (.gitignore).
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build CV PDF
+        run: |
+          npm ci --no-audit --no-fund
+          npm run cv:pdf
+
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
 
@@ -71,10 +85,15 @@ jobs:
           IMAGE="$(echo "$IMAGE" | tr '[:upper:]' '[:lower:]')"
           docker run -d --name smoke -p 8080:8080 "$IMAGE"
           for i in $(seq 1 20); do curl -fsS http://localhost:8080/healthz && break; sleep 1; done
-          for path in / /about /imprint /design-system /design-system.js /support.js /favicon.svg; do
+          for path in / /about /imprint /design-system /design-system.js /support.js /favicon.svg /cv /cv.js /cv.json; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080$path")
             echo "$path -> $code"
             [ "$code" = "200" ] || { docker logs smoke; exit 1; }
+          done
+          for path in /cv.pdf /cv-de.pdf; do
+            res=$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "http://localhost:8080$path")
+            echo "$path -> $res"
+            [ "$res" = "200 application/pdf" ] || { docker logs smoke; exit 1; }
           done
           docker rm -f smoke
 

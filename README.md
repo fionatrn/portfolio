@@ -11,9 +11,12 @@ site/                    the website (served as-is)
   imprint.html           Imprint & privacy            → /imprint
   design-system.html     Design system (static, no runtime) → /design-system
   design-system.js       EN/DE toggle for the design system page
+  cv.json                CV data: CV and Tech & tools tabs on /about, and the PDF
+  cv.html, cv.js         print version of the CV (A4)      → /cv, printed to /cv.pdf and /cv-de.pdf
   support.js             small runtime for the pages (templates, state, DOM patching)
   projects/              images for the project detail views
   icons/, favicon.svg, apple-touch-icon.png, og-image.png
+scripts/build-cv-pdf.mjs prints cv.html to site/cv.pdf and site/cv-de.pdf (Playwright)
 nginx/                   nginx config (clean URLs, caching, security headers)
 Dockerfile               nginx-unprivileged, port 8080, healthcheck at /healthz
 .github/workflows/       build → push to ghcr.io → pin tag in deploy/
@@ -33,6 +36,31 @@ canvas markup still works – rename the attributes to keep the console clean.
 
 `support.js` is cached for 5 minutes, so the pages load it as `/support.js?v=N`. When
 `support.js` changes in a way the pages depend on, bump `v` in all three pages.
+
+## Edit the CV
+
+The CV lives only in `site/cv.json`. The CV and Tech & tools tabs on `/about` and the
+PDF read from it, so the website and the PDF always show the same entries. Each text is
+either one string for both languages or `{ "en": …, "de": … }`. In the PDF, the section
+`languages` goes into the left column, all others into the right one.
+
+The PDF is the public version: no address, phone number, date of birth or signature.
+The application CV with those stays a separate, private document.
+
+`site/cv.pdf` (English) and `site/cv-de.pdf` (German) are not committed. The pipeline
+builds them on every run; the download button on `/about` links to the one in the
+visitor's language.
+
+**Build the PDF locally** (needs Node 22 and Google Chrome; with Edge only, set
+`$env:CV_BROWSER = 'msedge'` first):
+
+```shell
+npm ci; if ($?) { npm run cv:pdf }
+```
+
+To look at the layout in the browser, open http://localhost:8000/cv.html (or `?lang=de`)
+with the quick preview below. Run the PDF build before `docker build` if the local
+container should serve the PDFs too.
 
 ## Run locally
 
@@ -56,12 +84,14 @@ python -m http.server 8000 --directory site
 
 On every push to `main`, GitHub Actions
 
-1. builds the image for `linux/amd64` and `linux/arm64`,
-2. pushes it to `ghcr.io/<owner>/<repo>` with the tags `latest` and `sha-<commit>`,
-3. starts the image once and checks `/`, `/about`, `/imprint` (smoke test),
-4. writes the new `sha-…` tag into `deploy/portainer-stack.yml` and commits it
+1. prints the CV to `site/cv.pdf` and `site/cv-de.pdf` (Playwright with the runner's Chrome),
+2. builds the image for `linux/amd64` and `linux/arm64`,
+3. pushes it to `ghcr.io/<owner>/<repo>` with the tags `latest` and `sha-<commit>`,
+4. starts the image once and checks `/`, `/about`, `/imprint`, `/cv` and that `/cv.pdf`
+   is served as `application/pdf` (smoke test),
+5. writes the new `sha-…` tag into `deploy/portainer-stack.yml` and commits it
    (`[skip ci]`, so it does not trigger another build),
-5. optionally calls a Portainer webhook (secret `PORTAINER_WEBHOOK_URL`).
+6. optionally calls a Portainer webhook (secret `PORTAINER_WEBHOOK_URL`).
 
 Pull requests are built but not pushed.
 

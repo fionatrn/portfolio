@@ -1,0 +1,12 @@
+{
+  "name": "fiona-portfolio",
+  "private": true,
+  "description": "Only for building the CV PDF (site/cv.pdf, site/cv-de.pdf); the website itself has no build step.",
+  "type": "module",
+  "scripts": {
+    "cv:pdf": "node scripts/build-cv-pdf.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}
