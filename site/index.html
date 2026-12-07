@@ -394,7 +394,9 @@ hintStyle: 'position: absolute; z-index: 15; left: 50%; bottom: 6%; transform: t
 hintInk: C.paper,
 toAbout: () => { const el = document.getElementById('about'); if (!el) return; let still = false; try { still = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {} el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); },
 // Platz für die eingebetteten About-Karten (nur am Handy, siehe _about)
-aboutHost: mob ? 'display: block; position: relative; z-index: 10; padding-top: 56px' : 'display: none',
+// Mindestens eine volle Bildschirmhöhe, schon bevor about.html nachgeladen ist: sonst rückt der Footer kurz direkt unter
+// den ersten Bildschirm und blitzt in Safari unter der schwebenden Leiste auf (die Karten selbst sind viel höher).
+aboutHost: mob ? 'display: block; position: relative; z-index: 10; padding-top: 56px; min-height: 100vh; min-height: 100lvh' : 'display: none',
 sheetMode,
 detailWrap: 'position: ' + (mob ? 'fixed' : 'absolute') + '; inset: 0; z-index: 60' + (sheetMode ? '' : '; pointer-events: none'),
 backdrop: sheetMode ? 'position: absolute; inset: 0; background: rgba(10,10,14,0.22); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px)' : 'display: none',
