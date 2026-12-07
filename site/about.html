@@ -374,7 +374,8 @@ tabTitle: 'font: 400 ' + (mob ? 30 : 34) + 'px/1.05 ' + F.display + '; letter-sp
 tabsOnFrame: 'position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: end; align-self: flex-end; gap: ' + R + 'px; padding: 0 ' + (R + 8) + 'px 0 0', // rechts Abstand zur runden Blattecke
 // Desktop: das Blatt liegt über den inaktiven Reitern, unter dem aktiven (z-index 0 / 1 / 2)
 sheet: mob ? 'display: flex; flex-direction: column; gap: 56px' : 'position: relative; z-index: 1; flex: 1 0 auto; min-height: 660px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; padding: 28px; background: ' + C.paper + '; border-radius: 0 ' + R + 'px ' + R + 'px ' + R + 'px; box-shadow: 0 -3px 6px -3px rgba(60,40,45,0.18)',
-secTools: sec + 'display: flex; flex-direction: column; gap: 16px' + pv('tools'),
+// Unter „Tech & Tools“ so viel Platz wie unter „Lebenslauf“ bis zur ersten Rubrik (secCv-gap + cvGap)
+secTools: sec + 'display: flex; flex-direction: column; gap: ' + (mob ? 34 : 36) + 'px' + pv('tools'),
 secCv: sec + 'display: flex; flex-direction: column; gap: ' + (mob ? 6 : 12) + 'px' + pv('cv'),
 secContact: sec + 'display: flex; flex-direction: column; align-items: flex-start; gap: 0' + pv('contact'),
 cvGap: mob ? 28 : 24,
@@ -454,6 +455,7 @@ widgetGrid: V.widgetGrid + '; grid-template-rows: minmax(min-content, 1.15fr) mi
 if (vh < 1000) Object.assign(V, {
 cvRow: V.cvRow + '; padding-top: 10px; padding-bottom: 10px',
 secCv: V.secCv + '; gap: 8px',
+secTools: V.secTools + '; gap: 24px', // 8 + 16, wie unter „Lebenslauf“
 cvGap: 16,
 ctaStyle: V.ctaStyle + '; margin-top: 28px'
 });
