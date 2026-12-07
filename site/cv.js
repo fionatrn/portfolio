@@ -55,11 +55,16 @@
     root.textContent = '';
     document.title = cv.name + ' — ' + (de ? 'Lebenslauf' : 'CV');
 
-    // Kopf (ohne Foto)
+    // Kopf (ohne Foto): Rolle in Zeilen untereinander statt mit Trennpunkt
+    var role = el('p', 'role');
+    [].concat(loc(cv.role)).forEach(function (line, i) {
+      if (i) role.appendChild(el('br'));
+      role.appendChild(document.createTextNode(line));
+    });
     add(root, add(el('header', 'head'),
       el('p', 'kicker', de ? 'Lebenslauf' : 'Curriculum vitae'),
       el('h1', 'name', cv.name),
-      add(el('p', 'role'), document.createTextNode(loc(cv.role)), el('br'), document.createTextNode(loc(cv.location)))));
+      role));
     add(root, el('div', 'rule'));
 
     var side = el('aside', 'side'), main = el('div', 'main');
@@ -82,7 +87,7 @@
       cv.skills.forEach(function (g) {
         var p = el('p', 'skill');
         p.style.margin = '0';
-        add(p, el('b', null, loc(g.title)), document.createTextNode((g.items || []).join(' · ')));
+        add(p, el('b', null, loc(g.title)), document.createTextNode((g.items || []).join(', ')));
         box.appendChild(p);
       });
       var tools = add(el('section'), el('h2', 'label', 'Tech & Tools'), box);
