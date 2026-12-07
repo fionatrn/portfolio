@@ -49,6 +49,15 @@ a{color:inherit;text-decoration:none}
 @keyframes zIn{from{opacity:0}to{opacity:1}}
 @keyframes zImg{from{opacity:0;transform:scale(0.96)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: no-preference){.zIn{animation:zIn 0.22s ease both}.zIn>img{animation:zImg 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both}}
+/* Scroll-Hinweis am Handy: weiße Pfeilspitze unten im ersten Bildschirm. Erscheint nach dem Karten-Intro,
+   wippt sanft und blendet aus, sobald man scrollt (wo der Browser Scroll-Animationen kann). */
+@keyframes hintIn{from{opacity:0}to{opacity:1}}
+@keyframes hintBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@keyframes hintOut{to{opacity:0;visibility:hidden}}
+.hint>span{display:block;animation:hintIn 0.6s ease 1.7s both}
+.hint svg{display:block;filter:drop-shadow(0 1px 4px rgba(40,30,50,0.25))}
+@media (prefers-reduced-motion: no-preference){.hint svg{animation:hintBob 2.4s ease-in-out 2.3s infinite}}
+@supports (animation-timeline: scroll()){.hint{animation:hintOut linear both;animation-timeline:scroll(root);animation-range:0 140px}}
 @keyframes fReveal{from{opacity:0;transform:translateY(28px) scale(0.97)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: no-preference){@supports (animation-timeline: view()){[role=dialog] .reveal{animation:fReveal linear both;animation-timeline:view();animation-range:entry 5% entry 60%}}}
 </style>
@@ -94,6 +103,9 @@ a{color:inherit;text-decoration:none}
 </div>
 </button>
 </main>
+<sc-if value="{{mobile}}" hint-placeholder-val="{{ false }}">
+<button class="hint" data-on-click="{{toAbout}}" aria-label="{{tx.more}}" style="{{hintStyle}}"><span><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="{{hintInk}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"></path></svg></span></button>
+</sc-if>
 </div>
 <div id="about" data-dc-island="1" style="{{aboutHost}}"></div>
 <footer style="{{footer}}"><span>© 2026 Fiona Tran</span><a href="Imprint.dc.html" style="{{footLink}}">{{w.imprint}}</a><a href="Imprint.dc.html#priv" style="{{footLink}}">{{w.privacy}}</a></footer>
@@ -334,7 +346,7 @@ w,
 tx: {
 projects: L('Projects', 'Projekte'),
 wheel: L('Projects – use the arrow keys, scroll, swipe or select a card. Enter opens the centre project.', 'Projekte – mit den Pfeiltasten, durch Scrollen, Wischen oder per Klick auf eine Karte wählen. Enter öffnet das mittlere Projekt.'),
-open: L('Open', 'Öffnen'), openCur: L('Open ' + cur.t, cur.t + ' öffnen'), close: L('Close project', 'Projekt schließen'),
+open: L('Open', 'Öffnen'), more: L('Scroll down to About', 'Nach unten zu About'), openCur: L('Open ' + cur.t, cur.t + ' öffnen'), close: L('Close project', 'Projekt schließen'),
 year: L('Year', 'Jahr'), team: 'Team', role: L('My role', 'Meine Rolle'), built: L('Built with', 'Gebaut mit'), links: 'Links', next: L('Next project', 'Nächstes Projekt'),
 zoom: L('View image full size', 'Bild in voller Größe ansehen'), zoomed: L('Image in full size', 'Bild in voller Größe'), zoomClose: L('Close image', 'Bild schließen'),
 ph1a: L('A ', 'Eine '), ph1b: L('web app', 'Web-App'), ph1c: L(' that … – one or two sentences on what the project is and which problem it solves', ', die … – ein oder zwei Sätze dazu, was das Projekt ist und welches Problem es löst'),
@@ -374,9 +386,15 @@ metaStyle: 'font: 500 ' + (mob ? 13 : 14) + 'px/1.4 ' + F.text + '; letter-spaci
 titleStyle: 'font: 400 ' + (mob ? 26 : 36) + 'px/1.2 ' + F.display + '; color: ' + labelInk + '; min-width: ' + (mob ? 150 : 260) + 'px',
 // Erster Bildschirm (Kopf und Karten-Rad): am Handy genau so hoch wie das Fenster, darunter folgen die About-Karten.
 // Am Desktop ohne eigene Box, Kopf und Rad liegen wie bisher direkt in der Seite.
-screen: mob ? 'display: flex; flex-direction: column; min-height: ' + scrH + 'px' : 'display: contents',
+screen: mob ? 'position: relative; display: flex; flex-direction: column; min-height: ' + scrH + 'px' : 'display: contents',
+// Scroll-Hinweis unten mittig im ersten Bildschirm (nur Handy); Tippen scrollt zu den About-Karten.
+// Nicht ganz unten: Dort läuft der Verlauf ins helle Greige aus, die weiße Spitze sitzt noch im Übergang vom Nebelblau
+// (leichter Schatten am Pfeil, damit sie auf dem hellen Grund lesbar bleibt).
+hintStyle: 'position: absolute; z-index: 15; left: 50%; bottom: 6%; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent',
+hintInk: C.paper,
+toAbout: () => { const el = document.getElementById('about'); if (!el) return; let still = false; try { still = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {} el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); },
 // Platz für die eingebetteten About-Karten (nur am Handy, siehe _about)
-aboutHost: mob ? 'display: block; position: relative; z-index: 10' : 'display: none',
+aboutHost: mob ? 'display: block; position: relative; z-index: 10; padding-top: 56px' : 'display: none',
 sheetMode,
 detailWrap: 'position: ' + (mob ? 'fixed' : 'absolute') + '; inset: 0; z-index: 60' + (sheetMode ? '' : '; pointer-events: none'),
 backdrop: sheetMode ? 'position: absolute; inset: 0; background: rgba(10,10,14,0.22); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px)' : 'display: none',
