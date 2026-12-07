@@ -1,7 +1,7 @@
 /*
  * design-system.js – Sprachwahl für die statische Designsystem-Seite.
  * Gleicher Speicher-Schlüssel wie die übrigen Seiten ("fiona-lang"), damit die Wahl seitenübergreifend gilt:
- * Besucher sehen zuerst Englisch, wer Deutsch wählt, bekommt es beim nächsten Besuch wieder.
+ * Ohne eigene Wahl folgt die Seite der Browsersprache; wer am Globus wählt, bekommt das beim nächsten Besuch wieder.
  * Texte mit data-de werden getauscht (nur Elemente ohne Kind-Elemente), data-de-label tauscht aria-label.
  * Als eigene Datei, weil die Content-Security-Policy keine Inline-Skripte erlaubt.
  */
@@ -10,9 +10,25 @@
   var KEY = 'fiona-lang';
   var root = document.documentElement;
 
-  function stored() {
-    try { return window.localStorage.getItem(KEY) === 'de' ? 'de' : 'en'; } catch (e) { return 'en'; }
+  function browserLang() {
+    try {
+      var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (var i = 0; i < ls.length; i++) {
+        var l = String(ls[i] || '').slice(0, 2).toLowerCase();
+        if (l === 'de' || l === 'en') return l;
+      }
+    } catch (e) {}
+    return 'en';
   }
+
+  function stored() {
+    var s = null;
+    try { s = window.localStorage.getItem(KEY); } catch (e) {}
+    return s === 'de' || s === 'en' ? s : browserLang();
+  }
+
+  // <html lang> gleich beim Laden richtig setzen, damit Chrome keine Übersetzung anbietet
+  root.lang = stored();
 
   function apply(lang) {
     var de = lang === 'de';
