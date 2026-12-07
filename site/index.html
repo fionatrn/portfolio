@@ -51,11 +51,12 @@ a{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion: no-preference){.zIn{animation:zIn 0.22s ease both}.zIn>img{animation:zImg 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both}}
 /* Scroll-Hinweis am Handy: weiße Pfeilspitze unten im ersten Bildschirm. Erscheint nach dem Karten-Intro und wippt sanft.
    Ausblenden beim Scrollen per Klasse aus dem Scroll-Listener (hintStyle), nicht per Scroll-Animation: die rechnet die
-   Deckkraft bei jedem Pixel neu und flackerte in Safari beim langsamen Scrollen, zusammen mit dem Filter-Schatten. */
+   Deckkraft bei jedem Pixel neu und flackerte in Safari beim langsamen Scrollen, zusammen mit dem Filter-Schatten.
+   Der weiche drop-shadow bleibt: ohne Scroll-Animation blendet er nur einmal mit aus (eine zweite Linie als Schatten wirkte hart). */
 @keyframes hintIn{from{opacity:0}to{opacity:1}}
 @keyframes hintBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 .hint>span{display:block;animation:hintIn 0.6s ease 1.7s both}
-.hint svg{display:block;overflow:visible}
+.hint svg{display:block;filter:drop-shadow(0 1px 4px rgba(40,30,50,0.25))}
 @media (prefers-reduced-motion: no-preference){.hint svg{animation:hintBob 2.4s ease-in-out 2.3s infinite}}
 @keyframes fReveal{from{opacity:0;transform:translateY(28px) scale(0.97)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: no-preference){@supports (animation-timeline: view()){[role=dialog] .reveal{animation:fReveal linear both;animation-timeline:view();animation-range:entry 5% entry 60%}}}
@@ -103,10 +104,13 @@ a{color:inherit;text-decoration:none}
 </button>
 </main>
 <sc-if value="{{mobile}}" hint-placeholder-val="{{ false }}">
-<button class="hint" data-on-click="{{toAbout}}" aria-label="{{tx.more}}" style="{{hintStyle}}"><span><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="{{hintInk}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7" stroke="rgba(40,30,50,0.16)" stroke-width="3.4" transform="translate(0 0.7)"></path><path d="M5 9l7 7 7-7"></path></svg></span></button>
+<button class="hint" data-on-click="{{toAbout}}" aria-label="{{tx.more}}" style="{{hintStyle}}"><span><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="{{hintInk}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"></path></svg></span></button>
 </sc-if>
 </div>
 <div id="about" data-dc-island="1" style="{{aboutHost}}"></div>
+<sc-if value="{{mobile}}" hint-placeholder-val="{{ false }}">
+<button class="hov" data-on-click="{{toTop}}" aria-label="{{tx.top}}" tabindex="{{topTab}}" aria-hidden="{{topHidden}}" style="{{topStyle}}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="{{topInk}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block"><path d="M5 14.7l7-7 7 7"></path></svg></button>
+</sc-if>
 <footer style="{{footer}}"><span>© 2026 Fiona Tran</span><a href="Imprint.dc.html" style="{{footLink}}">{{w.imprint}}</a><a href="Imprint.dc.html#priv" style="{{footLink}}">{{w.privacy}}</a></footer>
 
 
@@ -174,8 +178,9 @@ class Component extends DCLogic {
 componentDidMount() {
 this._about();
 try { this._rs = () => this.setState({ vw: window.innerWidth }); window.addEventListener('resize', this._rs); } catch (e) {}
-// Scroll-Hinweis (Handy): aus, sobald man ein Stück gescrollt hat, oben wieder an. Neu gerendert nur beim Umschalten.
-try { this._hs = () => { const off = window.scrollY > 24; if (off !== !!this.state.hintOff) this.setState({ hintOff: off }); }; window.addEventListener('scroll', this._hs, { passive: true }); this._hs(); } catch (e) {}
+// Scroll-Hinweis (Handy): aus, sobald man ein Stück gescrollt hat, oben wieder an. Nach-oben-Pfeil: an, sobald gut ein
+// Drittel des ersten Bildschirms weggescrollt ist. Neu gerendert nur beim Umschalten.
+try { this._hs = () => { const y = window.scrollY, off = y > 24, top = y > window.innerHeight * 0.35; if (off !== !!this.state.hintOff || top !== !!this.state.topOn) this.setState({ hintOff: off, topOn: top }); }; window.addEventListener('scroll', this._hs, { passive: true }); this._hs(); } catch (e) {}
 this._keyH = (e) => { if (e._fionaDone) return; e._fionaDone = true; if (this.state.zoom && e.key === 'Escape') { e._unzoom = true; this._unzoom(); return; } const tg = e.target; if (tg && tg.closest && (tg.closest('input, textarea, [contenteditable]') || tg.closest('[role=dialog]'))) return; const k = e.key; if (k === 'ArrowRight' || k === 'ArrowLeft') { if (this.state.open && this._sheet) return; e.preventDefault(); if (this._go) this._go((this.state.active ?? 10) + (k === 'ArrowRight' ? 1 : -1)); } else if (k === 'Escape' && this.state.open) { this.setState({ open: false, sheetFull: false }); } };
 try { window.addEventListener('keydown', this._keyH, true); document.addEventListener('keydown', this._keyH, true); } catch (e) {}
 let skip = false;
@@ -347,7 +352,7 @@ w,
 tx: {
 projects: L('Projects', 'Projekte'),
 wheel: L('Projects – use the arrow keys, scroll, swipe or select a card. Enter opens the centre project.', 'Projekte – mit den Pfeiltasten, durch Scrollen, Wischen oder per Klick auf eine Karte wählen. Enter öffnet das mittlere Projekt.'),
-open: L('Open', 'Öffnen'), more: L('Scroll down to About', 'Nach unten zu About'), openCur: L('Open ' + cur.t, cur.t + ' öffnen'), close: L('Close project', 'Projekt schließen'),
+open: L('Open', 'Öffnen'), top: L('Back to top', 'Nach oben'), more: L('Scroll down to About', 'Nach unten zu About'), openCur: L('Open ' + cur.t, cur.t + ' öffnen'), close: L('Close project', 'Projekt schließen'),
 year: L('Year', 'Jahr'), team: 'Team', role: L('My role', 'Meine Rolle'), built: L('Built with', 'Gebaut mit'), links: 'Links', next: L('Next project', 'Nächstes Projekt'),
 zoom: L('View image full size', 'Bild in voller Größe ansehen'), zoomed: L('Image in full size', 'Bild in voller Größe'), zoomClose: L('Close image', 'Bild schließen'),
 ph1a: L('A ', 'Eine '), ph1b: L('web app', 'Web-App'), ph1c: L(' that … – one or two sentences on what the project is and which problem it solves', ', die … – ein oder zwei Sätze dazu, was das Projekt ist und welches Problem es löst'),
@@ -393,6 +398,13 @@ screen: mob ? 'position: relative; display: flex; flex-direction: column; min-he
 // (leichter Schatten am Pfeil, damit sie auf dem hellen Grund lesbar bleibt).
 hintStyle: 'position: absolute; z-index: 15; left: 50%; bottom: 6%; transform: translateX(-50%); opacity: ' + (this.state.hintOff ? 0 : 1) + '; visibility: ' + (this.state.hintOff ? 'hidden' : 'visible') + '; transition: opacity 0.35s ease, visibility 0s linear ' + (this.state.hintOff ? '0.35s' : '0s') + '; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent',
 hintInk: C.paper,
+// Nach-oben-Pfeil (nur Handy): dieselbe Pfeilspitze wie der Scroll-Hinweis, nach oben und in Weinrot auf einem beigen
+// Papierkreis; der Schatten liegt nur auf dem Kreis. Pfeil so groß wie der Hinweis (30 px) und gut 1 px über der Mitte:
+// die offenen Enden tragen das Gewicht, rechnerisch mittig wirkt er zu tief. Unten rechts über der sicheren Zone. Erscheint nach etwas Scrollen
+// mit einem kurzen Hochgleiten, ist versteckt nicht fokussierbar und verschwindet, solange ein Projekt offen ist.
+topTab: this.state.topOn && !open ? '0' : '-1', topHidden: this.state.topOn && !open ? 'false' : 'true', topInk: C.wine,
+topStyle: (() => { const on = this.state.topOn && !open; return 'position: fixed; z-index: 50; right: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 999px; background: ' + C.paper + '; box-shadow: 0 2px 4px rgba(60,40,45,0.10), 0 10px 24px rgba(60,40,45,0.16); cursor: pointer; -webkit-tap-highlight-color: transparent; opacity: ' + (on ? 1 : 0) + '; visibility: ' + (on ? 'visible' : 'hidden') + '; translate: 0 ' + (on ? 0 : 12) + 'px; transition: opacity 0.3s ease, translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear ' + (on ? '0s' : '0.35s') + ', transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1)'; })(),
+toTop: () => { let still = false; try { still = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {} window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); },
 toAbout: () => { const el = document.getElementById('about'); if (!el) return; let still = false; try { still = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {} el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); },
 // Platz für die eingebetteten About-Karten (nur am Handy, siehe _about)
 // Mindestens eine volle Bildschirmhöhe, schon bevor about.html nachgeladen ist: sonst rückt der Footer kurz direkt unter
