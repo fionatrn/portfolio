@@ -2,7 +2,7 @@
  * cv.js – baut die Druckfassung des Lebenslaufs (cv.html) aus /cv.json.
  *
  * Sprache: ?lang=de oder ?lang=en, sonst die Wahl vom Globus auf der Website (localStorage fiona-lang).
- * Sobald Inhalt, Schriften und Foto geladen sind, steht <html data-ready="1">; darauf wartet
+ * Sobald Inhalt und Schriften geladen sind, steht <html data-ready="1">; darauf wartet
  * scripts/build-cv-pdf.mjs, bevor es die Seite als PDF druckt.
  */
 (function () {
@@ -55,18 +55,11 @@
     root.textContent = '';
     document.title = cv.name + ' — ' + (de ? 'Lebenslauf' : 'CV');
 
-    // Kopf
-    var photo = el('div', 'photo');
-    var img = el('img');
-    img.src = '/images/portrait.jpg';
-    img.alt = de ? 'Porträt von ' + cv.name : 'Portrait of ' + cv.name;
-    photo.appendChild(img);
+    // Kopf (ohne Foto)
     add(root, add(el('header', 'head'),
-      add(el('div'),
-        el('p', 'kicker', de ? 'Lebenslauf' : 'Curriculum vitae'),
-        el('h1', 'name', cv.name),
-        add(el('p', 'role'), document.createTextNode(loc(cv.role)), el('br'), document.createTextNode(loc(cv.location)))),
-      photo));
+      el('p', 'kicker', de ? 'Lebenslauf' : 'Curriculum vitae'),
+      el('h1', 'name', cv.name),
+      add(el('p', 'role'), document.createTextNode(loc(cv.role)), el('br'), document.createTextNode(loc(cv.location)))));
     add(root, el('div', 'rule'));
 
     var side = el('aside', 'side'), main = el('div', 'main');
@@ -106,11 +99,6 @@
     (cv.links || []).forEach(function (l) { items.push(link(l.url, l.text)); });
     items.forEach(function (n) { var s = el('span'); s.appendChild(n); foot.appendChild(s); });
     root.appendChild(foot);
-
-    return new Promise(function (res) {
-      if (img.complete) return res();
-      img.onload = img.onerror = function () { res(); };
-    });
   }
 
   function ready() { document.documentElement.setAttribute('data-ready', '1'); }
