@@ -485,7 +485,8 @@ sheet: V.sheet + '; padding: 14px 20px'
 // Lebenslauf aus cv.json: Zeilen blenden nacheinander von oben nach unten ein (je 60 ms, höchstens 480 ms)
 const cv = this.state.cv || {}, loc = (v) => v == null ? '' : typeof v === 'string' ? v : (de ? v.de : v.en) ?? v.en;
 let row = 0;
-V.cvSecs = (cv.sections || []).map((sc, i) => ({ title: loc(sc.title), labelStyle: V.wLabel + (i ? '; margin-top: ' + V.cvGap + 'px' : ''),
+// Jede Rubrik (auch die erste unter der Überschrift) mit demselben Abstand nach oben, damit „Erfahrung“ nicht an „Lebenslauf“ klebt
+V.cvSecs = (cv.sections || []).map((sc) => ({ title: loc(sc.title), labelStyle: V.wLabel + '; margin-top: ' + V.cvGap + 'px',
 items: (sc.items || []).map((it) => ({ when: loc(it.when), what: loc(it.what), style: V.cvRow + '; transition-delay: ' + Math.min(row++ * 60, 480) + 'ms' })) }));
 V.skills = {}; (cv.skills || []).forEach((g) => { V.skills[g.id] = { title: loc(g.title), items: g.items || [] }; });
 V.cvPdf = de ? '/cv-de.pdf' : '/cv.pdf'; V.cvFile = de ? 'Fiona-Tran-Lebenslauf.pdf' : 'Fiona-Tran-CV.pdf';
