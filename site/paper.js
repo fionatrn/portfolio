@@ -61,6 +61,10 @@
   // Beginnt oben schon im Oliv und geht über die ganze Seite
   var OLIVE = [110, 107, 36, 1], BERRY = [91, 17, 50, 1], MIST = [150, 166, 176, 1], GREIGE = [236, 232, 225, 1];
   var horizon = smoothGradient([[0, OLIVE], [8, OLIVE], [40, BERRY], [56, BERRY], [80, MIST], [100, GREIGE]], 8);
+  // Tablet hochkant (iPad): Das Fenster ist höher als breit, das Projekt-Label sitzt dadurch weiter oben (bei 64–78 % der Höhe)
+  // und läge sonst im Übergang vom Beerenrot ins Blau. Deshalb alles etwas höher und ein breiteres Feld Nebelblau,
+  // damit das weinrote Label genug Kontrast hat.
+  var horizonTall = smoothGradient([[0, OLIVE], [7, OLIVE], [36, BERRY], [50, BERRY], [66, MIST], [86, MIST], [100, GREIGE]], 8);
 
   // Eigene Scrollleiste für alle inneren Scrollbereiche: Projektansicht (Dialog) und die Mappe auf About.
   // sb('::x', '::y', '{…}') ergibt '[role=dialog]::x,[data-sheet]::x,[role=dialog]::y,[data-sheet]::y{…}'.
@@ -104,7 +108,7 @@
   var styled = false;
 
   var P = {
-    c: c, f: f, ease: ease, shadow: shadow, lift: lift, bloom: bloom, horizon: horizon,
+    c: c, f: f, ease: ease, shadow: shadow, lift: lift, bloom: bloom, horizon: horizon, horizonTall: horizonTall,
 
     // Globale Regeln (Auswahl, Fokus, Scrollleisten) einmal pro Seite einhängen
     mark: function () {
