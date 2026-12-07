@@ -40,8 +40,9 @@ a{color:inherit;text-decoration:none}
 /* Linien ragen nicht über den Satzspiegel hinaus: alles beginnt und endet bei 16 mm Rand */
 .rule{height:var(--rule);margin:8mm 0 0;background:var(--rule-c)}
 
-/* Zwei Spalten: links Kästen, rechts die Stationen, dazwischen eine feine Linie */
-.body{display:grid;grid-template-columns:56mm 1fr;margin:8mm 0}
+/* Zwei Spalten: links Kästen, rechts die Stationen, dazwischen eine feine Linie.
+   Der Block füllt die Seite bis zur Fußzeile, damit die Linie nicht mit dem Text endet. */
+.body{display:grid;grid-template-columns:56mm 1fr;flex:1 0 auto;margin:8mm 0}
 .side{display:flex;flex-direction:column;gap:6mm;padding-right:8mm;border-right:var(--rule) solid var(--rule-c)}
 .main{display:flex;flex-direction:column;gap:8mm;padding-left:8mm}
 
