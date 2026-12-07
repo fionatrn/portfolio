@@ -14,8 +14,22 @@
 
   "sections": [
     {
+      "id": "education",
+      "title": { "en": "Education", "de": "Bildungsweg" },
+      "items": [
+        {
+          "when": { "en": "2024 – today", "de": "2024 – heute" },
+          "what": { "en": "B.Sc. Computer Science (dual), Ostfalia University of Applied Sciences, Wolfenbüttel", "de": "B.Sc. Informatik (dual), Ostfalia Hochschule für angewandte Wissenschaften, Wolfenbüttel" }
+        },
+        {
+          "when": "2015 – 2024",
+          "what": { "en": "Abitur (grade 1.1), Gymnasium Oesede, Georgsmarienhütte", "de": "Abitur (Note 1,1), Gymnasium Oesede, Georgsmarienhütte" }
+        }
+      ]
+    },
+    {
       "id": "experience",
-      "title": { "en": "Experience", "de": "Erfahrung" },
+      "title": { "en": "Practical experience", "de": "Praktische Erfahrung" },
       "items": [
         {
           "when": { "en": "Aug 2024 – today", "de": "Aug. 2024 – heute" },
@@ -42,20 +56,6 @@
         {
           "when": { "en": "2025 – today", "de": "2025 – heute" },
           "what": { "en": "BitShift@School, Volkswagen AG – running robotics workshops with a team of dual students, teaching school students to code through hands-on challenges", "de": "BitShift@School, Volkswagen AG – Robotik-Workshops mit einem Team dualer Studierender, in denen Schülerinnen und Schüler an praktischen Aufgaben programmieren lernen" }
-        }
-      ]
-    },
-    {
-      "id": "education",
-      "title": { "en": "Education", "de": "Ausbildung" },
-      "items": [
-        {
-          "when": { "en": "2024 – today", "de": "2024 – heute" },
-          "what": { "en": "B.Sc. Computer Science (dual), Ostfalia University of Applied Sciences, Wolfenbüttel", "de": "B.Sc. Informatik (dual), Ostfalia Hochschule für angewandte Wissenschaften, Wolfenbüttel" }
-        },
-        {
-          "when": "2015 – 2024",
-          "what": { "en": "Abitur (grade 1.1), Gymnasium Oesede, Georgsmarienhütte", "de": "Abitur (Note 1,1), Gymnasium Oesede, Georgsmarienhütte" }
         }
       ]
     },

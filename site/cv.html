@@ -37,11 +37,12 @@ a{color:inherit;text-decoration:none}
 .kicker{margin:2mm 0 0;font:400 13pt/1 var(--display);letter-spacing:0.42em;text-transform:uppercase;color:var(--ink)}
 .name{margin:7mm 0 0;font:400 30pt/1.05 var(--display);letter-spacing:0.28em;text-transform:uppercase;color:var(--wine)}
 .role{margin:7mm 0 0;font:500 8pt/1.9 var(--text);letter-spacing:0.22em;text-transform:uppercase;color:var(--muted)}
-.rule{height:var(--rule);margin:8mm -6mm 0;background:var(--rule-c)}
+/* Linien ragen nicht über den Satzspiegel hinaus: alles beginnt und endet bei 16 mm Rand */
+.rule{height:var(--rule);margin:8mm 0 0;background:var(--rule-c)}
 
 /* Zwei Spalten: links Kästen, rechts die Stationen, dazwischen eine feine Linie */
-.body{flex:1;display:grid;grid-template-columns:56mm 1fr;margin-top:8mm}
-.side{display:flex;flex-direction:column;gap:6mm;padding-right:7mm;border-right:var(--rule) solid var(--rule-c)}
+.body{display:grid;grid-template-columns:56mm 1fr;margin:8mm 0}
+.side{display:flex;flex-direction:column;gap:6mm;padding-right:8mm;border-right:var(--rule) solid var(--rule-c)}
 .main{display:flex;flex-direction:column;gap:8mm;padding-left:8mm}
 
 .label{margin:0 0 2.5mm;font:600 8pt/1.2 var(--text);letter-spacing:0.24em;text-transform:uppercase;color:var(--ink)}
@@ -50,14 +51,14 @@ a{color:inherit;text-decoration:none}
 .kv dt{color:var(--muted)}
 .kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
 .skill{font-size:8.6pt}
-.skill b{display:block;font-weight:500;color:var(--muted)}
+.skill b{display:block;font-weight:400;color:var(--muted)}
 
 .title{margin:0 0 3.5mm;font:400 15pt/1.1 var(--display);letter-spacing:0.12em;text-transform:uppercase;color:var(--wine)}
 .row{display:grid;grid-template-columns:35mm 1fr;gap:4mm;padding:2mm 0;break-inside:avoid}
 .row .when{color:var(--muted);font-size:9pt;font-variant-numeric:tabular-nums}
 .row .what{font-weight:600}
 
-.foot{display:flex;justify-content:center;flex-wrap:wrap;gap:1mm 4mm;margin:8mm -6mm 0;padding:4mm 0 8mm;border-top:var(--rule) solid var(--rule-c);font-size:8pt;color:var(--muted)}
+.foot{display:flex;justify-content:center;flex-wrap:wrap;gap:1mm 4mm;margin:auto 0 0;padding:4mm 0 8mm;border-top:var(--rule) solid var(--rule-c);font-size:8pt;color:var(--muted)}
 .foot>span{display:inline-flex;align-items:center}
 .foot>span+span::before{content:"";width:var(--rule);height:1em;margin-right:4mm;background:var(--rule-c)}
 
