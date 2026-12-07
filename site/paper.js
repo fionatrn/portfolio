@@ -166,14 +166,30 @@
     }
   };
 
-  // Sprache: Besucher sehen zuerst immer Englisch; wer Deutsch wählt, bekommt es beim nächsten Besuch
-  // wieder (gespeichert unter "fiona-lang"). Jede Seite übersetzt ihre Texte selbst (siehe tx in renderVals);
+  // Sprache: ohne eigene Wahl folgt die Seite der Browsersprache (Deutsch, wenn der Browser Deutsch vor
+  // Englisch bevorzugt, sonst Englisch); wer am Globus wählt, bekommt das beim nächsten Besuch wieder
+  // (gespeichert unter "fiona-lang"). Jede Seite übersetzt ihre Texte selbst (siehe tx in renderVals);
   // ein Wechsel meldet sich per Ereignis "fiona-lang", damit auch die eingebettete About-Seite am Handy mitzieht.
   var LANG_KEY = 'fiona-lang', cur = null;
+  function browserLang() {
+    try {
+      var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (var i = 0; i < ls.length; i++) {
+        var l = String(ls[i] || '').slice(0, 2).toLowerCase();
+        if (l === 'de' || l === 'en') return l;
+      }
+    } catch (e) {}
+    return 'en';
+  }
   P.lang = function () {
     if (cur) return cur;
-    try { return window.localStorage.getItem(LANG_KEY) === 'de' ? 'de' : 'en'; } catch (e) { return 'en'; }
+    var s = null;
+    try { s = window.localStorage.getItem(LANG_KEY); } catch (e) {}
+    return s === 'de' || s === 'en' ? s : browserLang();
   };
+  // <html lang> sofort richtig setzen (paper.js läuft im <head>), bevor die Seite rendert: sonst sieht Chrome
+  // zuerst lang="en" und bietet einem deutschen Browser die Übersetzung an.
+  try { document.documentElement.lang = P.lang(); } catch (e) {}
   P.saveLang = function (l) {
     cur = l;
     try { window.localStorage.setItem(LANG_KEY, l); } catch (e) {}

@@ -1,16 +1,29 @@
 /*
  * cv.js – baut die Druckfassung des Lebenslaufs (cv.html) aus /cv.json.
  *
- * Sprache: ?lang=de oder ?lang=en, sonst die Wahl vom Globus auf der Website (localStorage fiona-lang).
+ * Sprache: ?lang=de oder ?lang=en, sonst die Wahl vom Globus auf der Website (localStorage fiona-lang),
+ * sonst die Browsersprache (Deutsch, wenn der Browser Deutsch vor Englisch bevorzugt).
  * Sobald Inhalt und Schriften geladen sind, steht <html data-ready="1">; darauf wartet
  * scripts/build-cv-pdf.mjs, bevor es die Seite als PDF druckt.
  */
 (function () {
   'use strict';
 
-  var q = /[?&]lang=(de|en)\b/.exec(location.search);
-  var lang = q ? q[1] : 'en';
-  if (!q) try { if (localStorage.getItem('fiona-lang') === 'de') lang = 'de'; } catch (e) {}
+  function browserLang() {
+    try {
+      var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (var i = 0; i < ls.length; i++) {
+        var l = String(ls[i] || '').slice(0, 2).toLowerCase();
+        if (l === 'de' || l === 'en') return l;
+      }
+    } catch (e) {}
+    return 'en';
+  }
+
+  var q =/[?&]lang=(de|en)\b/.exec(location.search);
+  var lang = q ? q[1] : null;
+  if (!lang) try { var s = localStorage.getItem('fiona-lang'); if (s === 'de' || s === 'en') lang = s; } catch (e) {}
+  if (!lang) lang = browserLang();
   var de = lang === 'de';
   document.documentElement.lang = lang;
 
