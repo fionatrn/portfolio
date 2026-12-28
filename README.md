@@ -17,6 +17,8 @@ site/                    the website (served as-is)
   projects/              images for the project detail views
   icons/, favicon.svg, apple-touch-icon.png, og-image.png
 scripts/build-cv-pdf.mjs prints cv.html to site/cv.pdf and site/cv-de.pdf (Playwright)
+scripts/serve-site.mjs   small web server on site/ for the PDF build and the tests
+test/                    browser tests of the pages (Playwright)
 nginx/                   nginx config (clean URLs, caching, security headers)
 Dockerfile               nginx-unprivileged, port 8080, healthcheck at /healthz
 .github/workflows/       build → push to ghcr.io → pin tag in deploy/
@@ -80,11 +82,20 @@ only work in the container, because nginx resolves them:
 python -m http.server 8000 --directory site
 ```
 
+## Tests
+
+The tests open the site in the browser and check what visitors see. They need Node 22 and
+Google Chrome (or `CV_BROWSER`, as for the PDF):
+
+```shell
+npm ci; if ($?) { npm test }
+```
+
 ## Pipeline
 
 On every push to `main`, GitHub Actions
 
-1. prints the CV to `site/cv.pdf` and `site/cv-de.pdf` (Playwright with the runner's Chrome),
+1. runs the browser tests and prints the CV to `site/cv.pdf` and `site/cv-de.pdf` (Playwright with the runner's Chrome),
 2. builds the image for `linux/amd64` and `linux/arm64`,
 3. pushes it to `ghcr.io/<owner>/<repo>` with the tags `latest` and `sha-<commit>`,
 4. starts the image once and checks `/`, `/about`, `/imprint`, `/cv` and that `/cv.pdf`
@@ -93,7 +104,7 @@ On every push to `main`, GitHub Actions
    (`[skip ci]`, so it does not trigger another build),
 6. optionally calls a Portainer webhook (secret `PORTAINER_WEBHOOK_URL`).
 
-Pull requests are built but not pushed.
+Pull requests are tested and built but not pushed.
 
 ## Deploy with Portainer
 

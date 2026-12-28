@@ -153,10 +153,12 @@ a{color:inherit;text-decoration:none}
 </sc-if>
 </div>
 </div>
+<sc-if value="{{hasShots}}" hint-placeholder-val="{{ true }}">
 <div class="reveal" style="{{gallery}}">
 <button type="button" data-on-click="{{zoomShot1}}" disabled="{{noShot1}}" aria-label="{{tx.zoom}}" style="{{shot1}}"><svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.4; mix-blend-mode: overlay"><rect width="100%" height="100%" filter="url(#grain)"></rect></svg></button>
 <button type="button" data-on-click="{{zoomShot2}}" disabled="{{noShot2}}" aria-label="{{tx.zoom}}" style="{{shot2}}"><svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.4; mix-blend-mode: overlay"><rect width="100%" height="100%" filter="url(#grain)"></rect></svg></button>
 </div>
+</sc-if>
 <button class="reveal ulinkHost" data-on-click="{{goNext}}" aria-label="{{tx.next}}: {{nextT}}" style="{{nextCard}}">
 <span style="{{nextTitle}}"><span class="ulink" style="--ul-b: -6px">{{tx.next}}</span><svg aria-hidden="true" viewBox="0 0 24 24" style="{{nextArrow}}"><path d="M3 12h17.5M14 5.5l6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
 </button>
@@ -288,7 +290,15 @@ const P = [
   img: '/projects/bunny-mesh.jpg', shots: ['/projects/bunny-processing.jpg', '/projects/bunny-print.webp'],
   links: [],
   g: 'linear-gradient(180deg, #0B0B14 0%, #3C3A78 55%, #6E6FDC 100%)' },
-{ t: L('Project 02', 'Projekt 02'), c: L('Web app', 'Web-App'), tech: ['[Angular]', '[Supabase]', '[Playwright]'], g: 'linear-gradient(180deg, #4E3F7A 0%, #A0587A 50%, #E2876A 80%, #F5B97A 100%)' },
+{ t: 'Windows Workflow Automation', c: L('Desktop app', 'Desktop-App'), y: '2026', team: L('6 people, in three sub-teams', '6 Personen in drei Teilteams'), role: L('Perception & information extraction', 'Wahrnehmung & Informationsextraktion'),
+  desc: L('A Windows 11 app that, with the user’s consent, watches how they work and turns recurring tasks into workflows to review and replay. It records clicks, typing and screenshots, finds the sequences that repeat and drafts a workflow from them. Everything runs locally, so sensitive data stays on the device.',
+    'Eine Windows-11-App, die mit Einwilligung der Nutzer beobachtet, wie sie arbeiten, und aus wiederkehrenden Aufgaben Workflows macht, die sich prüfen und erneut abspielen lassen. Sie zeichnet Klicks, Eingaben und Screenshots auf, findet Abläufe, die sich wiederholen, und entwirft daraus einen Workflow. Alles läuft lokal, sensible Daten bleiben also auf dem Gerät.'),
+  part: L('Built with Livari GmbH as a university project and tested on Psyprax, a practice management software. I worked on the perception side: reading labels from screenshots with OCR, turning recorded sessions into workflow steps with plain-language descriptions, and finding a reliable way to recognise input fields when the software doesn’t name them.',
+    'Als Hochschulprojekt mit der Livari GmbH entwickelt und an der Praxissoftware Psyprax getestet. Ich habe an der Wahrnehmung gearbeitet: Beschriftungen per OCR aus Screenshots lesen, aufgezeichnete Sitzungen in Workflow-Schritte mit verständlichen Beschreibungen umwandeln und einen zuverlässigen Weg finden, Eingabefelder zu erkennen, wenn die Software sie nicht benennt.'),
+  tech: ['C#', '.NET 8', 'Windows OCR', 'UI Automation (FlaUI)', 'SQLite', 'xUnit'],
+  shots: [],
+  links: [],
+  g: 'linear-gradient(180deg, #4E3F7A 0%, #A0587A 50%, #E2876A 80%, #F5B97A 100%)' },
 { t: L('Project 03', 'Projekt 03'), c: 'Design', tech: ['[Figma]', '[Clip Studio Paint]'], g: 'radial-gradient(circle at 50% 55%, #0C1411 0%, #23443A 35%, #5E8F7A 70%, #A8D5C0 100%)' },
 { t: L('Project 04', 'Projekt 04'), c: L('Art', 'Kunst'), tech: ['[Clip Studio Paint]', '[GIMP]'], g: 'radial-gradient(circle at 70% 64%, #3A44D8 0%, #3A44D8 15%, rgba(58,68,216,0) 40%), linear-gradient(180deg, #B4482A 0%, #D4683A 100%)' },
 { t: L('Project 05', 'Projekt 05'), c: L('Full-stack', 'Full-Stack'), tech: ['[Kotlin]', '[AWS]', '[DynamoDB]', '[Jest]'], g: 'radial-gradient(circle at 50% 50%, #070A20 0%, #1B2A7A 38%, #3450C8 72%, #8EA2F0 100%)' },
@@ -425,7 +435,7 @@ grabber: 'width: 40px; height: 5px; border-radius: 999px; background: rgba(14,14
 closeSize, closeW: O.iconW,
 closeBtn: O.iconBtn + '; margin: ' + (xGap - padT - closeInset).toFixed(2) + 'px ' + (xGap - padR - bar - closeInset).toFixed(2) + 'px 0 0',
 strong: 'font-weight: 600; color: ' + C.ink,
-techs: (P[pi].tech || []).map((label) => { const CAT = { java: 'mint', kotlin: 'mint', typescript: 'mint', angular: 'mint', aws: 'blue', dynamodb: 'blue', supabase: 'blue', docker: 'blue', nginx: 'blue', processing: 'mint', '3d printing': 'lilac', 'github actions': 'orange', javascript: 'mint', 'html & css': 'mint', jest: 'orange', playwright: 'orange', figma: 'pink', canva: 'pink', gimp: 'pink', 'clip studio paint': 'pink' }; return { label: de && label === '3D printing' ? '3D-Druck' : label, style: PAPER.tag(CAT[label.replace(/[\[\]]/g, '').trim().toLowerCase()] || 'lilac') }; }),
+techs: (P[pi].tech || []).map((label) => { const CAT = { java: 'mint', 'c#': 'mint', '.net 8': 'mint', sqlite: 'blue', xunit: 'orange', kotlin: 'mint', typescript: 'mint', angular: 'mint', aws: 'blue', dynamodb: 'blue', supabase: 'blue', docker: 'blue', nginx: 'blue', processing: 'mint', '3d printing': 'lilac', 'github actions': 'orange', javascript: 'mint', 'html & css': 'mint', jest: 'orange', playwright: 'orange', figma: 'pink', canva: 'pink', gimp: 'pink', 'clip studio paint': 'pink' }; return { label: de && label === '3D printing' ? '3D-Druck' : label, style: PAPER.tag(CAT[label.replace(/[\[\]]/g, '').trim().toLowerCase()] || 'lilac') }; }),
 hero: 'position: relative; overflow: hidden; flex: none; height: ' + (mob ? 200 : 300) + 'px; border-radius: 16px; background: ' + (P[pi].img ? 'url(' + P[pi].img + ') center / cover no-repeat, ' : '') + P[pi].g + '; display: block; width: 100%; margin: 0; padding: 0; border: 0; font: inherit; cursor: ' + (P[pi].img ? 'zoom-in' : 'default'),
 // Text und Infospalte gleich breit
 detailCols: 'display: flex; flex-wrap: wrap; gap: ' + (mob ? 36 : 44) + 'px',
@@ -440,6 +450,8 @@ gallery: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 
 shot1: 'position: relative; overflow: hidden; height: ' + (mob ? 140 : 200) + 'px; border-radius: 14px; background: ' + (P[pi].shots && P[pi].shots[0] ? 'url(' + P[pi].shots[0] + ') center / cover no-repeat, ' : '') + P[pi].g + '; display: block; width: 100%; margin: 0; padding: 0; border: 0; font: inherit; cursor: ' + (shot[0] ? 'zoom-in' : 'default'),
 shot2: 'position: relative; overflow: hidden; height: ' + (mob ? 140 : 200) + 'px; border-radius: 14px; background: ' + (P[pi].shots && P[pi].shots[1] ? 'url(' + P[pi].shots[1] + ') center / cover no-repeat, ' : '') + P[pi].g + '; display: block; width: 100%; margin: 0; padding: 0; border: 0; font: inherit; cursor: ' + (shot[1] ? 'zoom-in' : 'default'),
 noDesc: !P[pi].desc,
+// shots: [] blendet die zwei kleinen Bilder aus (Projekt ohne Screenshots); Platzhalter ohne shots zeigen weiter Farbflächen
+hasShots: (P[pi].shots || [1]).length > 0,
 // Bilder der Projektansicht anklicken: groß auf dunklem Grund, so groß wie das Fenster es zulässt (nie größer als das Original).
 // Klick irgendwohin, das X oder Escape schließt es wieder.
 noHero: !P[pi].img, noShot1: !shot[0], noShot2: !shot[1],
