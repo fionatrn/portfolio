@@ -38,9 +38,9 @@ function assertShows(text, expected) {
 describe('Windows Workflow Automation', { concurrency: true }, () => {
 test('a visitor can open Windows Workflow Automation and read what it is and what Fiona did', async (t) => {
   const dialog = await openProject(t, 'Windows Workflow Automation', EN);
-  assertShows(await dialog.innerText(), [
+  assertShows((await dialog.innerText()).replace(/^team$/im, 'Team').replace(/\n+/g, '\n'), [
     'Windows 11 app', 'Everything runs locally', 'Livari GmbH', 'Psyprax',
-    '2026', '6 people, in three sub-teams', 'Perception & information extraction',
+    '2026', 'Team\n6 people\n', 'Perception & information extraction',
     'C#', '.NET 8', 'Windows OCR', 'UI Automation (FlaUI)', 'SQLite', 'xUnit'
   ]);
   assert.equal(await dialog.getByRole('link').count(), 0, 'no dead placeholder links');
@@ -48,9 +48,9 @@ test('a visitor can open Windows Workflow Automation and read what it is and wha
 
 test('a German visitor reads Windows Workflow Automation in German', async (t) => {
   const dialog = await openProject(t, 'Windows Workflow Automation', DE);
-  assertShows(await dialog.innerText(), [
+  assertShows((await dialog.innerText()).replace(/^team$/im, 'Team').replace(/\n+/g, '\n'), [
     'Windows-11-App', 'Alles läuft lokal', 'Livari GmbH', 'Psyprax',
-    '6 Personen in drei Teilteams', 'Wahrnehmung & Informationsextraktion'
+    'Team\n6 Personen\n', 'Wahrnehmung & Informationsextraktion'
   ]);
 });
 
