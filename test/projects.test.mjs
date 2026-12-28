@@ -41,8 +41,9 @@ test('a visitor can open Windows Workflow Automation and read what it is and wha
   assertShows((await dialog.innerText()).replace(/^team$/im, 'Team').replace(/\n+/g, '\n'), [
     'Windows 11 app', 'Everything runs locally', 'Livari GmbH', 'Psyprax',
     '2026', 'Team\n6 people\n', 'Perception & information extraction',
-    'C#', '.NET 8', 'Windows OCR', 'UI Automation (FlaUI)', 'SQLite', 'xUnit'
+    'C#', '.NET 8', 'Windows OCR', 'UI Automation (FlaUI)', 'SQLite'
   ]);
+  assert.equal(await dialog.getByText('xUnit').count(), 0, 'the test framework is not listed');
   assert.equal(await dialog.getByRole('link').count(), 0, 'no dead placeholder links');
 });
 
