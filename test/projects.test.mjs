@@ -16,8 +16,8 @@ after(async () => {
   site?.close();
 });
 
-async function openHome(t, { locale }) {
-  const context = await browser.newContext({ locale, reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
+async function openHome(t, { locale, viewport = { width: 1440, height: 900 } }) {
+  const context = await browser.newContext({ locale, reducedMotion: 'reduce', viewport });
   t.after(() => context.close());
   context.setDefaultTimeout(5000);
   await context.route((url) => url.origin !== site.base, (route) => route.abort()); // ohne Google Fonts, damit der Test kein Netz braucht
@@ -122,5 +122,15 @@ test('a visitor can view all three foldie images full size', async (t) => {
     await image.waitFor({ state: 'detached' });
   }
   assert.equal(seen.size, 3, 'three different images');
+});
+
+test('the large image is cropped the same on a big monitor as on a laptop', async (t) => {
+  const shape = async (viewport) => {
+    const dialog = await openProject(t, 'foldie', { ...EN, viewport });
+    const box = await dialog.getByRole('button', { name: 'View image full size' }).first().boundingBox();
+    return box.width / box.height;
+  };
+  const [laptop, monitor] = await Promise.all([shape({ width: 1440, height: 900 }), shape({ width: 1920, height: 1080 })]);
+  assert.ok(Math.abs(monitor - laptop) < 0.1, `laptop ${laptop.toFixed(2)}, monitor ${monitor.toFixed(2)}`);
 });
 });
