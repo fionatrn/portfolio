@@ -15,7 +15,7 @@
 
 services:
   web:
-    image: ghcr.io/fionatrn/portfolio:sha-7003ef0
+    image: ghcr.io/fionatrn/portfolio:sha-26914b2
     container_name: fiona-portfolio
     restart: unless-stopped
     ports:
