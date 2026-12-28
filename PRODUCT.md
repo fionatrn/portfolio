@@ -26,7 +26,7 @@ A developer who also cares about the details of the interface: the site itself i
 - Design: elegant-modern with paper elements and textures, after the Maison Noyer identity (braaands.co). Colours #6C143B, #4C6D35, #BFD485, #FFCCDA on a white/beige/greige ground. Body text must be plainly readable; only large headlines may carry character.
 
 ## Evidence on Hand
-- Real projects: "My portfolio" (this site) and "Bunny figure" with images in `site/projects/`. Projects 02–07 are placeholders.
+- Real projects: "My portfolio" (this site), "Bunny figure" and "Windows Workflow Automation" with images in `site/projects/`. Projects 03–07 are placeholders.
 - Portrait at `site/images/portrait.jpg`; CV facts and contact links in `site/about.html`.
 - No testimonials, metrics or client logos exist; do not invent any.
 
