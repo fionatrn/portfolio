@@ -272,7 +272,16 @@ const labelInk = mob ? C.paper : C.wine;
 // Sprache: alle sichtbaren Texte und Projektangaben auf Englisch oder Deutsch (L(englisch, deutsch))
 const de = PAPER.useLang(this) === 'de', L = (en, dt) => de ? dt : en, w = PAPER.words(de);
 const P = [
-{ t: L('My portfolio', 'Mein Portfolio'), c: 'Web & DevOps', featured: true, y: '2026', team: 'Solo', role: L('Design, frontend & deployment', 'Design, Frontend & Deployment'),
+{ t: 'foldie', c: L('Web app', 'Web-App'), featured: true, y: '2026', team: 'Solo', role: L('Concept, UI/UX design & AI-assisted development', 'Konzept, UI/UX-Design & KI-gestützte Entwicklung'),
+  desc: L('A web app for designing small paper objects to print, cut and fold, from gift boxes to a photo booth and a tiny ticket dispenser. Pick a template or build your own net, decorate it with stickers, patterns, text and photos, and watch it fold up in 3D as you go.',
+    'Eine Web-App, mit der du kleine Papierobjekte zum Drucken, Ausschneiden und Falten gestaltest, von Geschenkboxen bis zu Fotoautomat und Mini-Ticketspender. Wähle eine Vorlage oder baue dein eigenes Faltnetz, dekoriere es mit Stickern, Mustern, Text und Fotos und sieh zu, wie es sich in 3D zusammenfaltet.'),
+  part: L('Building your own box takes some packaging know-how, so foldie brings it along: it finds the open ends, checks which closures fit, for example a tuck flap or a snap-lock bottom, and generates every flap, tongue and hook to size. The 3D view is written from scratch and drawn as SVG, so lines stay crisp at any angle. For printing, a packing algorithm arranges the pieces by their real outlines to save paper.',
+    'Wer eine eigene Box baut, braucht etwas Verpackungswissen, und das bringt foldie mit: Es erkennt offene Enden, prüft, welche Verschlüsse passen, zum Beispiel eine Einstecklasche oder ein Steckboden, und erzeugt alle Laschen, Zungen und Haken in den richtigen Maßen. Die 3D-Ansicht ist selbst geschrieben und wird als SVG gezeichnet, damit Linien aus jedem Winkel scharf bleiben. Beim Drucken ordnet ein Packalgorithmus die Teile nach ihren echten Umrissen an und spart so Papier.'),
+  tech: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'SVG', 'Figma', 'Claude Code'],
+  card: '/projects/foldie-card.webp', img: '/projects/foldie-home.webp', imgPos: 'center 75%', shots: ['/projects/foldie-editor.webp', '/projects/foldie-design.webp'],
+  links: [{ label: L('Open foldie', 'foldie öffnen'), url: 'https://foldie.fiona-tran.com' }, { label: 'Design in Figma', url: 'https://www.figma.com/design/J5fuqFQpmXqWH9INLbTBkV/Foldie' }, { label: L('Source on GitHub', 'Quellcode auf GitHub'), url: 'https://github.com/fionatrn/foldie' }],
+  g: 'linear-gradient(180deg, #5C6478 0%, #7F86A0 55%, #948A96 100%)' },
+{ t: L('My portfolio', 'Mein Portfolio'), c: 'Web & DevOps', y: '2026', team: 'Solo', role: L('Design, frontend & deployment', 'Design, Frontend & Deployment'),
   desc: L('The page you are looking at. Deliberately framework-free to keep it tiny and fast: a small custom runtime renders the pages, nginx serves them from a Docker container.',
     'Die Seite, die du gerade ansiehst. Bewusst ohne Framework, damit sie klein und schnell bleibt: Eine kleine eigene Runtime rendert die Seiten, nginx liefert sie aus einem Docker-Container aus.'),
   part: L('Every push to main builds a multi-arch image, smoke-tests it and rolls it out automatically via GitOps (GitHub Actions → GHCR → Portainer).',
@@ -299,7 +308,6 @@ const P = [
   img: '/projects/workflow-architecture.webp', imgBg: '#f6f7f9', shots: [],
   links: [],
   g: 'linear-gradient(180deg, #4E3F7A 0%, #A0587A 50%, #E2876A 80%, #F5B97A 100%)' },
-{ t: L('Project 03', 'Projekt 03'), c: 'Design', tech: ['[Figma]', '[Clip Studio Paint]'], g: 'radial-gradient(circle at 50% 55%, #0C1411 0%, #23443A 35%, #5E8F7A 70%, #A8D5C0 100%)' },
 { t: L('Project 04', 'Projekt 04'), c: L('Art', 'Kunst'), tech: ['[Clip Studio Paint]', '[GIMP]'], g: 'radial-gradient(circle at 70% 64%, #3A44D8 0%, #3A44D8 15%, rgba(58,68,216,0) 40%), linear-gradient(180deg, #B4482A 0%, #D4683A 100%)' },
 { t: L('Project 05', 'Projekt 05'), c: L('Full-stack', 'Full-Stack'), tech: ['[Kotlin]', '[AWS]', '[DynamoDB]', '[Jest]'], g: 'radial-gradient(circle at 50% 50%, #070A20 0%, #1B2A7A 38%, #3450C8 72%, #8EA2F0 100%)' },
 { t: L('Project 06', 'Projekt 06'), c: 'Cybersecurity', tech: ['[Java]', '[Docker]'], g: 'linear-gradient(180deg, #E0457B 0%, #F07A3A 55%, #FFD36E 100%)' },
@@ -329,7 +337,7 @@ leave: () => this.setState({ hover: null }),
 showOpen: d === 0 && !mob && hov,
 openChip: 'position: absolute; right: 10px; bottom: 10px; padding: 6px 12px; border-radius: 999px; background: ' + C.paper + '; color: ' + C.wine + '; font: 500 12px/1.4 ' + F.text,
 // Karte im Papierrahmen
-style: 'position: absolute; left: 50%; top: 50%; box-sizing: border-box; width: ' + cw + 'px; height: ' + ch + 'px; margin-left: ' + (-cw / 2) + 'px; margin-top: ' + (-ch / 2) + 'px; transform: translate(' + x + 'px, ' + y + 'px) rotate(' + r + 'deg) scale(' + s + '); opacity: ' + o + '; z-index: ' + (10 - Math.round(ad)) + '; transition: ' + (this.state.noAnim || this.state.spinning ? 'none' : 'transform 0.42s cubic-bezier(0.2, 0.9, 0.25, 1), opacity 0.25s') + '; border: ' + (mob ? 4 : 7) + 'px solid ' + C.paper + '; padding: 0; border-radius: ' + (mob ? 12 : 18) + 'px; overflow: hidden; cursor: pointer; background: ' + (p.img ? 'url(' + p.img + ') center / cover no-repeat, ' : '') + p.g + '; background-clip: padding-box; box-shadow: ' + PAPER.lift + '; pointer-events: ' + (hidden ? 'none' : 'auto')
+style: 'position: absolute; left: 50%; top: 50%; box-sizing: border-box; width: ' + cw + 'px; height: ' + ch + 'px; margin-left: ' + (-cw / 2) + 'px; margin-top: ' + (-ch / 2) + 'px; transform: translate(' + x + 'px, ' + y + 'px) rotate(' + r + 'deg) scale(' + s + '); opacity: ' + o + '; z-index: ' + (10 - Math.round(ad)) + '; transition: ' + (this.state.noAnim || this.state.spinning ? 'none' : 'transform 0.42s cubic-bezier(0.2, 0.9, 0.25, 1), opacity 0.25s') + '; border: ' + (mob ? 4 : 7) + 'px solid ' + C.paper + '; padding: 0; border-radius: ' + (mob ? 12 : 18) + 'px; overflow: hidden; cursor: pointer; background: ' + (p.card || p.img ? 'url(' + (p.card || p.img) + ') center / cover no-repeat, ' : '') + p.g + '; background-clip: padding-box; box-shadow: ' + PAPER.lift + '; pointer-events: ' + (hidden ? 'none' : 'auto')
 };
 });
 // Detail-Card am Desktop: 52 % der Fensterbreite (ab 1100 px, darunter Bottom-Sheet), damit Text und Infospalte nebeneinander passen
@@ -435,9 +443,11 @@ grabber: 'width: 40px; height: 5px; border-radius: 999px; background: rgba(14,14
 closeSize, closeW: O.iconW,
 closeBtn: O.iconBtn + '; margin: ' + (xGap - padT - closeInset).toFixed(2) + 'px ' + (xGap - padR - bar - closeInset).toFixed(2) + 'px 0 0',
 strong: 'font-weight: 600; color: ' + C.ink,
-techs: (P[pi].tech || []).map((label) => { const CAT = { java: 'mint', 'c#': 'mint', '.net 8': 'mint', sqlite: 'blue', kotlin: 'mint', typescript: 'mint', angular: 'mint', aws: 'blue', dynamodb: 'blue', supabase: 'blue', docker: 'blue', nginx: 'blue', processing: 'mint', '3d printing': 'lilac', 'github actions': 'orange', javascript: 'mint', 'html & css': 'mint', jest: 'orange', playwright: 'orange', figma: 'pink', canva: 'pink', gimp: 'pink', 'clip studio paint': 'pink' }; return { label: de && label === '3D printing' ? '3D-Druck' : label, style: PAPER.tag(CAT[label.replace(/[\[\]]/g, '').trim().toLowerCase()] || 'lilac') }; }),
+techs: (P[pi].tech || []).map((label) => { const CAT = { java: 'mint', 'c#': 'mint', '.net 8': 'mint', sqlite: 'blue', kotlin: 'mint', typescript: 'mint', react: 'mint', 'next.js': 'mint', 'tailwind css': 'mint', svg: 'mint', angular: 'mint', aws: 'blue', dynamodb: 'blue', supabase: 'blue', docker: 'blue', nginx: 'blue', processing: 'mint', '3d printing': 'lilac', 'github actions': 'orange', javascript: 'mint', 'html & css': 'mint', jest: 'orange', playwright: 'orange', figma: 'pink', canva: 'pink', gimp: 'pink', 'clip studio paint': 'pink' }; return { label: de && label === '3D printing' ? '3D-Druck' : label, style: PAPER.tag(CAT[label.replace(/[\[\]]/g, '').trim().toLowerCase()] || 'lilac') }; }),
+// imgPos: welcher Teil des Bilds beim Beschneiden sichtbar bleibt (sonst die Mitte); card: eigenes Hochformat-Bild für die Karte im Rad
 // imgBg: Diagramm im großen Bild ganz zeigen statt beschneiden, der Rest in der Hintergrundfarbe des Bilds
-hero: 'position: relative; overflow: hidden; flex: none; height: ' + (mob ? 200 : 300) + 'px; border-radius: 16px; background: ' + (P[pi].img ? 'url(' + P[pi].img + ') center / ' + (P[pi].imgBg ? 'contain' : 'cover') + ' no-repeat, ' : '') + (P[pi].imgBg || P[pi].g) + '; display: block; width: 100%; margin: 0; padding: 0; border: 0; font: inherit; cursor: ' + (P[pi].img ? 'zoom-in' : 'default'),
+// Höhe wächst mit der Breite, damit der Ausschnitt auf großen Monitoren derselbe bleibt wie am Laptop
+hero: 'position: relative; overflow: hidden; flex: none; aspect-ratio: 2.18; min-height: ' + (mob ? 200 : 300) + 'px; border-radius: 16px; background: ' + (P[pi].img ? 'url(' + P[pi].img + ') ' + (P[pi].imgPos || 'center') + ' / ' + (P[pi].imgBg ? 'contain' : 'cover') + ' no-repeat, ' : '') + (P[pi].imgBg || P[pi].g) + '; display: block; width: 100%; margin: 0; padding: 0; border: 0; font: inherit; cursor: ' + (P[pi].img ? 'zoom-in' : 'default'),
 // Text und Infospalte gleich breit
 detailCols: 'display: flex; flex-wrap: wrap; gap: ' + (mob ? 36 : 44) + 'px',
 textCol: 'display: flex; flex-direction: column; gap: 12px; flex: 1 1 240px; min-width: 0',
