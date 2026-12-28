@@ -296,7 +296,7 @@ const P = [
   part: L('Built with Livari GmbH as a university project and tested on Psyprax, a practice management software. I worked on the perception side: reading labels from screenshots with OCR, turning recorded sessions into workflow steps with plain-language descriptions, and finding a reliable way to recognise input fields when the software doesn’t name them.',
     'Als Hochschulprojekt mit der Livari GmbH entwickelt und an der Praxissoftware Psyprax getestet. Ich habe an der Wahrnehmung gearbeitet: Beschriftungen per OCR aus Screenshots lesen, aufgezeichnete Sitzungen in Workflow-Schritte mit verständlichen Beschreibungen umwandeln und einen zuverlässigen Weg finden, Eingabefelder zu erkennen, wenn die Software sie nicht benennt.'),
   tech: ['C#', '.NET 8', 'Windows OCR', 'UI Automation (FlaUI)', 'SQLite', 'xUnit'],
-  shots: [],
+  img: '/projects/workflow-architecture.webp', imgBg: '#f6f7f9', shots: [],
   links: [],
   g: 'linear-gradient(180deg, #4E3F7A 0%, #A0587A 50%, #E2876A 80%, #F5B97A 100%)' },
 { t: L('Project 03', 'Projekt 03'), c: 'Design', tech: ['[Figma]', '[Clip Studio Paint]'], g: 'radial-gradient(circle at 50% 55%, #0C1411 0%, #23443A 35%, #5E8F7A 70%, #A8D5C0 100%)' },
@@ -436,7 +436,8 @@ closeSize, closeW: O.iconW,
 closeBtn: O.iconBtn + '; margin: ' + (xGap - padT - closeInset).toFixed(2) + 'px ' + (xGap - padR - bar - closeInset).toFixed(2) + 'px 0 0',
 strong: 'font-weight: 600; color: ' + C.ink,
 techs: (P[pi].tech || []).map((label) => { const CAT = { java: 'mint', 'c#': 'mint', '.net 8': 'mint', sqlite: 'blue', xunit: 'orange', kotlin: 'mint', typescript: 'mint', angular: 'mint', aws: 'blue', dynamodb: 'blue', supabase: 'blue', docker: 'blue', nginx: 'blue', processing: 'mint', '3d printing': 'lilac', 'github actions': 'orange', javascript: 'mint', 'html & css': 'mint', jest: 'orange', playwright: 'orange', figma: 'pink', canva: 'pink', gimp: 'pink', 'clip studio paint': 'pink' }; return { label: de && label === '3D printing' ? '3D-Druck' : label, style: PAPER.tag(CAT[label.replace(/[\[\]]/g, '').trim().toLowerCase()] || 'lilac') }; }),
-hero: 'position: relative; overflow: hidden; flex: none; height: ' + (mob ? 200 : 300) + 'px; border-radius: 16px; background: ' + (P[pi].img ? 'url(' + P[pi].img + ') center / cover no-repeat, ' : '') + P[pi].g + '; display: block; width: 100%; margin: 0; padding: 0; border: 0; font: inherit; cursor: ' + (P[pi].img ? 'zoom-in' : 'default'),
+// imgBg: Diagramm im großen Bild ganz zeigen statt beschneiden, der Rest in der Hintergrundfarbe des Bilds
+hero: 'position: relative; overflow: hidden; flex: none; height: ' + (mob ? 200 : 300) + 'px; border-radius: 16px; background: ' + (P[pi].img ? 'url(' + P[pi].img + ') center / ' + (P[pi].imgBg ? 'contain' : 'cover') + ' no-repeat, ' : '') + (P[pi].imgBg || P[pi].g) + '; display: block; width: 100%; margin: 0; padding: 0; border: 0; font: inherit; cursor: ' + (P[pi].img ? 'zoom-in' : 'default'),
 // Text und Infospalte gleich breit
 detailCols: 'display: flex; flex-wrap: wrap; gap: ' + (mob ? 36 : 44) + 'px',
 textCol: 'display: flex; flex-direction: column; gap: 12px; flex: 1 1 240px; min-width: 0',

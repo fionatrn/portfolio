@@ -58,4 +58,12 @@ test('without screenshots the project view shows only the cover, no empty image 
   const dialog = await openProject(t, 'Windows Workflow Automation', EN);
   assert.equal(await dialog.getByRole('button', { name: 'View image full size' }).count(), 1);
 });
+
+test('a visitor can view the architecture diagram full size', async (t) => {
+  const dialog = await openProject(t, 'Windows Workflow Automation', EN);
+  await dialog.getByRole('button', { name: 'View image full size' }).click();
+  const image = dialog.page().getByRole('dialog', { name: 'Image in full size' }).getByRole('img', { name: 'Windows Workflow Automation' });
+  await image.waitFor();
+  assert.ok(await image.evaluate((img) => img.decode().then(() => img.naturalWidth)) >= 1600, 'sharp enough to read the labels');
+});
 });
