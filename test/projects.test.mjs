@@ -16,20 +16,28 @@ after(async () => {
   site?.close();
 });
 
-// Karte im Rad anklicken (rückt in die Mitte), dann öffnen; gibt die Projektansicht zurück
-async function openProject(t, title, { locale, show, open }) {
+async function openHome(t, { locale }) {
   const context = await browser.newContext({ locale, reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
   t.after(() => context.close());
   context.setDefaultTimeout(5000);
   await context.route((url) => url.origin !== site.base, (route) => route.abort()); // ohne Google Fonts, damit der Test kein Netz braucht
   const page = await context.newPage();
   await page.goto(site.base + '/', { waitUntil: 'domcontentloaded' });
-  await page.getByRole('button', { name: show(title), exact: true }).click();
-  await page.getByRole('button', { name: open(title), exact: true }).last().click();
+  return page;
+}
+// Titel des Projekts in der Mitte des Rads (das Label darunter öffnet es)
+const centred = (page) => page.getByRole('main').getByRole('button', { name: /^Open | öffnen$/ }).last();
+
+// Mit der Pfeiltaste zum Projekt blättern, dann öffnen; gibt die Projektansicht zurück
+async function openProject(t, title, lang) {
+  const page = await openHome(t, lang);
+  await centred(page).waitFor();
+  for (let i = 0; i < 12 && await centred(page).getAttribute('aria-label') !== lang.open(title); i++) await page.keyboard.press('ArrowRight');
+  await page.getByRole('button', { name: lang.open(title), exact: true }).last().click();
   return page.getByRole('dialog', { name: title });
 }
-const EN = { locale: 'en-US', show: (t) => 'Show ' + t, open: (t) => 'Open ' + t };
-const DE = { locale: 'de-DE', show: (t) => t + ' zeigen', open: (t) => t + ' öffnen' };
+const EN = { locale: 'en-US', open: (t) => 'Open ' + t };
+const DE = { locale: 'de-DE', open: (t) => t + ' öffnen' };
 
 function assertShows(text, expected) {
   for (const e of expected) assert.ok(text.includes(e), `"${e}" is missing in:\n${text}`);
@@ -66,5 +74,53 @@ test('a visitor can view the architecture diagram full size', async (t) => {
   const image = dialog.page().getByRole('dialog', { name: 'Image in full size' }).getByRole('img', { name: 'Windows Workflow Automation' });
   await image.waitFor();
   assert.ok(await image.evaluate((img) => img.decode().then(() => img.naturalWidth)) >= 1600, 'sharp enough to read the labels');
+});
+});
+
+describe('foldie', { concurrency: true }, () => {
+test('the wheel opens with foldie, the other projects follow', async (t) => {
+  const page = await openHome(t, EN);
+  for (const title of ['foldie', 'My portfolio', 'Bunny figure', 'Windows Workflow Automation']) {
+    await page.getByRole('main').getByRole('button', { name: 'Open ' + title, exact: true }).last().waitFor();
+    await page.keyboard.press('ArrowRight');
+  }
+});
+
+test('a visitor reads what foldie is and gets to the app, the design and the code', async (t) => {
+  const dialog = await openProject(t, 'foldie', EN);
+  assertShows(await dialog.innerText(), [
+    'gift boxes to a photo booth', 'a tuck flap or a snap-lock bottom', 'packing algorithm',
+    '2026', 'Solo', 'Concept, UI/UX design & AI-assisted development',
+    'TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'SVG', 'Figma', 'Claude Code'
+  ]);
+  for (const [name, url] of [
+    ['Open foldie', 'https://foldie.fiona-tran.com'],
+    ['Design in Figma', 'https://www.figma.com/design/J5fuqFQpmXqWH9INLbTBkV/Foldie'],
+    ['Source on GitHub', 'https://github.com/fionatrn/foldie']
+  ]) assert.equal(await dialog.getByRole('link', { name }).getAttribute('href'), url);
+});
+
+test('a German visitor reads foldie in German', async (t) => {
+  const dialog = await openProject(t, 'foldie', DE);
+  assertShows(await dialog.innerText(), [
+    'Geschenkboxen bis zu Fotoautomat', 'eine Einstecklasche oder ein Steckboden', 'Packalgorithmus',
+    'Konzept, UI/UX-Design & KI-gestützte Entwicklung', 'foldie öffnen', 'Quellcode auf GitHub'
+  ]);
+});
+
+test('a visitor can view all three foldie images full size', async (t) => {
+  const dialog = await openProject(t, 'foldie', EN);
+  const zoom = dialog.getByRole('button', { name: 'View image full size' });
+  assert.equal(await zoom.count(), 3);
+  const seen = new Set();
+  for (let i = 0; i < 3; i++) {
+    await zoom.nth(i).click();
+    const image = dialog.page().getByRole('dialog', { name: 'Image in full size' }).getByRole('img', { name: 'foldie' });
+    assert.ok(await image.evaluate((img) => img.decode().then(() => img.naturalWidth)) >= 1600);
+    seen.add(await image.getAttribute('src'));
+    await dialog.page().keyboard.press('Escape');
+    await image.waitFor({ state: 'detached' });
+  }
+  assert.equal(seen.size, 3, 'three different images');
 });
 });
